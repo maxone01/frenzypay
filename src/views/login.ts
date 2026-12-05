@@ -13,17 +13,21 @@ export function mountLogin(el: HTMLElement, onSignedIn: (s: Session) => void, no
   };
   el.innerHTML = `<section class="login">
   <div class="login-hero">
-    <div class="space" aria-hidden="true"><div class="space-img"></div><div class="stars s1"></div><div class="stars s2"></div><div class="space-shade"></div></div>
     <div class="login-copy">
-      <p class="eyebrow">Non-custodial invoicing on <img class="ni-logo" src="/img/near-intents-white.png" alt="NEAR Intents" /></p>
-      <h1>Get paid from <em>any chain</em><br />straight into your own NEAR account</h1>
-      <p class="muted">Invoice in USDC or USDT. Your client pays with whatever token they hold. It settles into <strong>your</strong> Intents account. FrenzyPay never holds your keys or funds, and signing in does not send a transaction.</p>
+      <p class="eyebrow">Invoices that settle onchain</p>
+      <h1>Get paid from <em>any chain</em><br />into your own NEAR account</h1>
+      <p class="muted">Send an invoice in USDC or USDT. Your client pays with whatever token they have, and it lands in your own Intents account. We never touch your keys or your money, and signing in doesn't send a transaction.</p>
     </div>
-    <div class="orbit" aria-hidden="true">
-      <svg class="orbit-lines" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" /><circle cx="200" cy="200" r="95" /><path d="M200 200 L200 50" /><path d="M200 200 L330 275" /><path d="M200 200 L70 275" /></svg>
-      <div class="orbit-core">${NEAR_MARK}<small>intents.near</small></div>
-      <div class="orbit-ring r1">${chain("c1", "ETH", 0, "eth.svg")}${chain("c3", "SOL", 120, "sol.svg")}${chain("c6", "NEAR", 300, "near.png")}${chain("c2", "BTC", 240, "btc.svg")}</div>
-      <div class="orbit-ring r2">${chain("c4", "USDC", 60, "usdc.svg")}${chain("c5", "USDT", 200, "usdt.svg")}</div>
+    <div class="inv-mock" aria-hidden="true">
+      <div class="inv-head"><span>Invoice 0042</span><span class="inv-status">Paid</span></div>
+      <div class="inv-from">Studio Kopi, Bandung</div>
+      <dl class="inv-lines">
+        <div><dt>Brand identity, 2 rounds</dt><dd>900.00</dd></div>
+        <div><dt>Packaging files</dt><dd>300.00</dd></div>
+      </dl>
+      <div class="inv-total"><span>Total</span><strong>1,200.00 USDC</strong></div>
+      <div class="inv-paid"><img src="/img/tokens/eth.svg" alt="" width="18" height="18" />Client paid with 0.34 ETH</div>
+      <div class="inv-paid to">Settled to <b>studiokopi.near</b></div>
     </div>
   </div>
   <div class="login-options">

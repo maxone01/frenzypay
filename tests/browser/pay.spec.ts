@@ -149,7 +149,7 @@ test("polls every 10 s: pending → processing → paid with a NEAR explorer lin
   await expect(page.locator("#pay-address")).toHaveCount(0);
   phase = 2;
   await page.clock.runFor(10_000);
-  await expect(page.getByRole("heading", { name: "Paid — thank you" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Paid, thank you" })).toBeVisible();
   await expect(page.getByRole("link", { name: /^6xJZ3tYb/ })).toHaveAttribute("href", `https://nearblocks.io/txns/${NEAR_TX}`);
   const calls = seen.status;
   await page.clock.runFor(60_000);
@@ -206,7 +206,7 @@ test("the payer's own extra payment on a paid invoice says so; other visitors do
   const body = () => ({ invoiceStatus: "paid", attempts: [pending({ status: "SUCCESS", outcome: "duplicate" }), pending({ depositAddress: "0xFIRST", status: "SUCCESS", outcome: "paid" })] });
   await mock(page, "paid", undefined, body);
   await page.goto("/#/pay/pub1");
-  await expect(page.getByRole("heading", { name: "Paid — thank you" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Paid, thank you" })).toBeVisible();
   await expect(page.getByText(EXTRA)).toHaveCount(0);
   await saveOwn(page);
   await page.reload();
@@ -232,6 +232,6 @@ test("polling: own processing attempt becomes duplicate when another payment won
   await expect(page.getByRole("heading", { name: "Processing" })).toBeVisible();
   phase = 1;
   await page.clock.runFor(10_000);
-  await expect(page.getByRole("heading", { name: "Paid — thank you" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Paid, thank you" })).toBeVisible();
   await expect(page.getByRole("alert").filter({ hasText: EXTRA })).toBeVisible();
 });

@@ -126,7 +126,7 @@ test("owner sees a mismatch with no received amount as not received by their acc
   await createAndIssue(page);
   const row = page.locator('#invoice-payments [data-deposit="dep1"]');
   await expect(row.locator(".badge")).toHaveText("Needs review");
-  await expect(row).toContainText("Not received by your account — needs review");
+  await expect(row).toContainText("Not received by your account. Needs review");
   await expect(row).not.toContainText(/Received \d/);
 });
 

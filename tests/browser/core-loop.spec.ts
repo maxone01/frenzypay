@@ -118,7 +118,7 @@ test("core loop: sign in, invoice, payer pays, balance, withdraw", async ({ page
     await noOverflow(payer);
     s.paid = true; // the server reconciled a verified 1Click SUCCESS
     await payer.clock.runFor(10_100);
-    await expect(payer.getByRole("heading", { name: "Paid — thank you" })).toBeVisible();
+    await expect(payer.getByRole("heading", { name: "Paid, thank you" })).toBeVisible();
     await noOverflow(payer);
   } finally {
     await payerCtx.close();

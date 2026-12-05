@@ -149,7 +149,7 @@ export function mountPay(el: HTMLElement, params: Record<string, string>): () =>
 
   function paid(ownAlert: string): string {
     const hashes = attempts.find((a) => a.outcome === "paid")?.destinationTxHashes ?? [];
-    return `<section class="panel"><h2>Paid — thank you</h2>${ownAlert}<p class="muted">This invoice is paid in full. There is nothing more to send.</p>${hashes.length ? `<p class="fine">Settlement on NEAR: ${txLinks(hashes)}</p>` : ""}</section>`;
+    return `<section class="panel"><h2>Paid, thank you</h2>${ownAlert}<p class="muted">This invoice is paid in full. There is nothing more to send.</p>${hashes.length ? `<p class="fine">Settlement on NEAR: ${txLinks(hashes)}</p>` : ""}</section>`;
   }
 
   function processing(a: Attempt): string {

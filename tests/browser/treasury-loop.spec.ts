@@ -168,7 +168,7 @@ test("treasury loop: swap, bill from a FrenzyPay link, 2-line payroll, then Home
   await clean(page);
   await noOverflow(page);
   await page.getByRole("button", { name: "Sign in wallet" }).click();
-  await expect(page.getByRole("heading", { name: "Swapped — new balance on Home" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Swapped. Your new balance is on Home" })).toBeVisible();
   expect(s.swapped).toBe(true);
 
   // 2. Bill imported from a FrenzyPay invoice link, paid from the balance.

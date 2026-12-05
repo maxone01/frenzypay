@@ -38,7 +38,7 @@ export function dueChip(b: Pick<Bill, "status" | "dueDate">, now = new Date()): 
 }
 
 export const billStatusBadge = (s: BillStatus, extra = false) =>
-  `<span class="badge status-bill-${s}">${s === "paid" ? "✓ " : ""}${esc(extra && s === "paid" ? "Paid — vendor reports extra payment" : BILL_STATUS_LABEL[s])}</span>`;
+  `<span class="badge status-bill-${s}">${s === "paid" ? "✓ " : ""}${esc(extra && s === "paid" ? "Paid (extra payment reported)" : BILL_STATUS_LABEL[s])}</span>`;
 
 export const amountLabel = (b: Pick<Bill, "amountFormatted" | "symbol">) => (b.amountFormatted ? `${b.amountFormatted} ${b.symbol}` : "Unknown token");
 

@@ -92,7 +92,7 @@ test("swap into a 24-decimal token: quote, rate, USD only where priced, sign, su
   bytes[64] = 1;
   expect(submit.body).toEqual({ depositAddress: DEP, signedData: { standard: "erc191", payload: PAYLOAD, signature: "secp256k1:" + base58.encode(bytes) } });
   await page.clock.runFor(5_100);
-  await expect(page.getByRole("heading", { name: "Swapped — new balance on Home" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Swapped. Your new balance is on Home" })).toBeVisible();
   const text = (await page.locator("body").innerText()).toLowerCase();
   for (const w of ["safe", "guaranteed", "insured"]) expect(text).not.toContain(w);
 });

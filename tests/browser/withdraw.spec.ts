@@ -181,7 +181,7 @@ for (const [name, over, shown] of [
     await page.getByLabel("I confirm this address is on Arbitrum (arb)").check();
     await page.getByRole("button", { name: "Sign in wallet" }).click();
     await expect(page.locator("#wd-track")).toContainText("Failed");
-    const note = page.getByText("Not submitted — the quote expired. No funds moved; request a new withdrawal.");
+    const note = page.getByText("Not submitted: the quote expired and no funds moved. Request a new withdrawal.");
     await expect(note).toHaveCount(shown ? 1 : 0);
   });
 }

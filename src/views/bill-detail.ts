@@ -82,7 +82,7 @@ ${action}`;
     const refresh = b.refreshError ? `<p class="error" role="alert">${esc(b.refreshError)}</p>` : "";
     if (b.status === "paid") {
       const links = t && t.destinationTxHashes.length && b.recipientType === "DESTINATION_CHAIN" ? `<p>${explorerLinks(t.destinationBlockchain, t.destinationTxHashes)}</p>` : "";
-      return `<section class="panel" id="bill-status"><h2>${b.extraPayment ? "Paid — vendor reports extra payment" : "Paid"}</h2>
+      return `<section class="panel" id="bill-status"><h2>${b.extraPayment ? "Paid (extra payment reported)" : "Paid"}</h2>
 ${t ? `<p class="muted" role="status">You sent ${esc(t.amountFormatted)} ${esc(t.originSymbol)}; the vendor received ${esc(amountLabel(b))}.</p>` : ""}
 ${b.extraPayment ? `<p class="fine">The payment arrived after the vendor's invoice was already paid or cancelled. Contact the vendor to settle the extra payment.</p>` : ""}${links}${refresh}</section>`;
     }

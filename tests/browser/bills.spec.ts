@@ -166,8 +166,8 @@ test("pay a bill from balance: review, confirm, sign, paid", async ({ page }) =>
 test("a paid bill whose vendor invoice was already settled shows the extra payment", async ({ page }) => {
   await setup(page, { detail: () => bill({ status: "paid", extraPayment: true, vendorOutcome: "duplicate", transfer: transfer("SUCCESS") }) });
   await page.goto("/#/bills/b1");
-  await expect(page.locator("#bill-status h2")).toHaveText("Paid — vendor reports extra payment");
-  await expect(page.locator(".heading .badge").first()).toContainText("Paid — vendor reports extra payment");
+  await expect(page.locator("#bill-status h2")).toHaveText("Paid (extra payment reported)");
+  await expect(page.locator(".heading .badge").first()).toContainText("Paid (extra payment reported)");
   await expect(page.getByRole("button", { name: "Pay from balance" })).toHaveCount(0);
 });
 

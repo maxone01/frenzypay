@@ -139,9 +139,9 @@ ${rate}
   function trackHtml(t: TransferView): string {
     const done = t.status === "SUCCESS";
     const text = STATUS_TEXT[t.status] ?? t.status;
-    return `<section class="panel" id="sw-track"><h2>${done ? "Swapped — new balance on Home" : esc(text)}</h2>
+    return `<section class="panel" id="sw-track"><h2>${done ? "Swapped. Your new balance is on Home" : esc(text)}</h2>
 <p class="muted" role="status" id="sw-status">${esc(t.amountFormatted)} ${esc(t.originSymbol)} → ${esc(t.destinationSymbol)}: ${esc(text)}.</p>
-${t.expiredUnsubmitted ? `<p class="fine">Not submitted — the quote expired. No funds moved; request a new quote.</p>` : ""}
+${t.expiredUnsubmitted ? `<p class="fine">Not submitted: the quote expired and no funds moved. Request a new quote.</p>` : ""}
 ${!TERMINAL.has(t.status) ? `<p class="fine">This usually takes a few minutes. You can leave this page.</p>` : ""}
 ${done ? `<p class="fine">The swapped tokens stay in your NEAR Intents account. <a href="#/">See your new balance on Home</a>.</p>` : ""}
 ${t.refreshError ? `<p class="error" role="alert">${esc(t.refreshError)}</p>` : ""}

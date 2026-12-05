@@ -5,24 +5,24 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #18332e;
-  background: #f5f7f6;
+  color: #102a4f;
+  background: #f4f8fb;
   font-synthesis: none;
   font-size: 14px;
   /* Equal-width digits so amounts line up in lists and tables. */
   font-variant-numeric: tabular-nums;
 
   /* Shared tokens. Colours are the existing brand greens; only contrast was raised. */
-  --ink: #18332e;
-  /* Helper text: 6.2:1 on white, 5.7:1 on the page background (was #66736b, 4.6:1). */
-  --muted: #56645c;
+  --ink: #102a4f;
+  /* Helper text: 6.2:1 on white, 5.7:1 on the page background (was #4a5b75, 4.6:1). */
+  --muted: #4a5b75;
   /* Form-control edge: 3:1 against white so empty fields are visible (was #dce5dc, 1.3:1). */
-  --field-line: #899a8e;
-  --card-line: #e1e8e2;
-  --action: #2f6b3c;
+  --field-line: #7f95ad;
+  --card-line: #dde6ee;
+  --action: #0b6f8a;
   /* Two quiet surface steps inside cards: raised (code, wells, chips) and hover. */
-  --raised: #f5f8f3;
-  --hover: #eef4ea;
+  --raised: #f3f8fb;
+  --hover: #e6f7f3;
   --r-control: 8px;
   --r-card: 12px;
   /* One easing curve for every transition and entrance. */
@@ -67,7 +67,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #27a786;
+  outline: 3px solid #00c1de;
   outline-offset: 2px;
 }
 button {
@@ -99,7 +99,7 @@ textarea {
   resize: vertical;
   /* Thin themed scrollbar instead of the OS one with arrow buttons. */
   scrollbar-width: thin;
-  scrollbar-color: #a9b8ad transparent;
+  scrollbar-color: #9fb1c6 transparent;
 }
 /* Short fixed lists (wallet, filter, mode) stay native; same height and radius as inputs, our own chevron. */
 select:not([size]),
@@ -117,14 +117,14 @@ select:not([size]):hover:not(:disabled) {
 select[size] {
   padding: 4px;
   scrollbar-width: thin;
-  scrollbar-color: #a9b8ad transparent;
+  scrollbar-color: #9fb1c6 transparent;
 }
 select[size] option {
   padding: 8px 10px;
   border-radius: 4px;
 }
 ::placeholder {
-  color: #66736b;
+  color: #4a5b75;
   opacity: 1;
 }
 /* Same :not() chain as the field rule above so these states actually win. */
@@ -134,8 +134,8 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="file"])[readonly] {
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):disabled,
 select:disabled,
 textarea:disabled {
-  background: #f1f4f1;
-  color: #66736b;
+  background: #eef3f8;
+  color: #4a5b75;
   cursor: not-allowed;
 }
 input[type="checkbox"],
@@ -223,18 +223,32 @@ summary {
   text-align: center;
   text-decoration: none;
 }
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 20px;
+  border-radius: var(--r-control);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
 .primary {
-  background: #cef296;
-  color: #203b25;
-  /* Edge so the pale lime fill still reads as a button on white cards. */
-  border: 1px solid #a8d466;
+  background: linear-gradient(135deg, #00d387 0%, #00c1de 100%);
+  color: #102a4f;
+  border: 1px solid rgba(0, 193, 222, 0.55);
 }
 .primary:hover:not(:disabled) {
-  background: #bde87d;
+  background: linear-gradient(135deg, #00bf7c 0%, #00acc7 100%);
 }
 .secondary {
   background: #fff;
-  color: #1f3a2c;
+  color: #102a4f;
   border: 1px solid var(--field-line);
 }
 .secondary:hover:not(:disabled) {
@@ -289,18 +303,12 @@ aside {
   letter-spacing: -1.3px;
 }
 .brandmark {
-  display: grid;
-  place-items: center;
-  background: #173f35;
-  color: #b9f06e;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  font-size: 31px;
-  font-style: italic;
+  object-fit: contain;
 }
 .dot {
-  color: #74b940;
+  color: #00d387;
   margin-left: -8px;
 }
 /* Section label: closer to its own items than to the brand above it. */
@@ -324,7 +332,7 @@ nav {
   margin: 0;
   background: transparent;
   border-radius: var(--r-control);
-  color: #56645c;
+  color: #4a5b75;
   text-align: left;
   font-weight: 500;
   gap: 12px;
@@ -344,8 +352,8 @@ nav {
   flex: none;
 }
 .nav.active {
-  background: #eaf3e6;
-  color: #284b32;
+  background: #e6f7f3;
+  color: #0b4d6b;
 }
 .nav small {
   margin-left: auto;
@@ -374,7 +382,7 @@ button.nav {
   padding: 8px 12px;
   border-radius: 4px;
   background: transparent;
-  color: #284b32;
+  color: #0b4d6b;
   font: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -389,7 +397,7 @@ button.nav {
 }
 .more-item.active,
 .more-item:hover {
-  background: #eaf3e6;
+  background: #e6f7f3;
 }
 .sidebottom {
   margin-top: auto;
@@ -428,7 +436,7 @@ header {
 }
 .crumb span {
   margin: 0 8px;
-  color: #a9b8ad;
+  color: #9fb1c6;
 }
 .header-right {
   display: flex;
@@ -446,7 +454,7 @@ header {
   border: 1px solid var(--card-line);
   padding: 4px 8px;
   border-radius: 6px;
-  color: #4f6357;
+  color: #4a5b75;
   background: var(--raised);
   white-space: nowrap;
 }
@@ -604,7 +612,7 @@ dd {
   bottom: 88px;
   left: 50%;
   transform: translateX(-50%);
-  background: #183c30;
+  background: #102a4f;
   color: white;
   padding: 12px 20px;
   border-radius: var(--r-control);
@@ -695,7 +703,7 @@ dd {
     background: #fff;
     border: 1px solid var(--card-line);
     border-radius: var(--r-control);
-    box-shadow: 0 8px 24px rgba(23, 63, 53, 0.12);
+    box-shadow: 0 8px 24px rgba(16, 42, 79, 0.12);
   }
   .page {
     margin: 0;
@@ -786,11 +794,11 @@ a.invoice-record {
 }
 a.invoice-record:hover {
   background: var(--raised);
-  border-color: #c9d6cb;
+  border-color: #c6d3e0;
 }
 .invoice-record.selected {
-  border-color: #95b977;
-  background: #eff6e7;
+  border-color: #00b574;
+  background: #e6f7f3;
 }
 .invoice-record span {
   font-size: 13px;
@@ -981,16 +989,16 @@ a.invoice-record:hover {
 .badge.status-issued,
 .badge.status-due,
 .badge.status-bill-scheduled {
-  color: #2f6b3c;
-  border-color: #b9d6a5;
-  background: #eff6e7;
+  color: #007a5a;
+  border-color: #9fd9d0;
+  background: #e6f7f3;
 }
 .badge.status-paid,
 .badge.outcome-paid,
 .badge.status-bill-paid {
   color: #fff;
-  border-color: #2f6b3c;
-  background: #2f6b3c;
+  border-color: #007a5a;
+  background: #007a5a;
 }
 .badge.outcome-duplicate,
 .badge.outcome-after_cancel,
@@ -1190,7 +1198,7 @@ main > .panel > .eyebrow:first-child {
   color: var(--ink);
 }
 .tabs [role="tab"][aria-selected="true"] {
-  color: #173d2c;
+  color: #0b4d6b;
   border-bottom-color: var(--action);
 }
 
@@ -1284,8 +1292,8 @@ main > .panel > .eyebrow:first-child {
 }
 /* NEAR / EVM tag in the brand's lime-on-forest, the same pairing as the "f" mark. */
 .account-chip .kind {
-  background: #173f35;
-  color: #b9f06e;
+  background: #102a4f;
+  color: #00d387;
   border-radius: 4px;
   padding: 2px 6px;
   font-size: 11px;
@@ -1338,7 +1346,7 @@ main > .panel > .eyebrow:first-child {
   gap: 24px;
   padding: 40px;
   border-radius: 16px;
-  background: #02080a;
+  background: #0a1d38;
   color: #fff;
   overflow: hidden;
 }
@@ -1350,7 +1358,7 @@ main > .panel > .eyebrow:first-child {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #b9f06e;
+  color: #00d387;
   margin: 0;
 }
 .login-hero h1 {
@@ -1362,10 +1370,10 @@ main > .panel > .eyebrow:first-child {
 }
 .login-hero h1 em {
   font-style: normal;
-  color: #b9f06e;
+  color: #00d387;
 }
 .login-hero .muted {
-  color: #a9c7bb;
+  color: #b8cbe0;
   font-size: 14px;
   line-height: 1.6;
   max-width: 46ch;
@@ -1379,8 +1387,8 @@ main > .panel > .eyebrow:first-child {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #0f2f29;
-  color: #b9f06e;
+  background: #102a4f;
+  color: #00d387;
   font-size: 13px;
   flex: none;
   margin-right: 8px;
@@ -1442,8 +1450,8 @@ main > .panel > .eyebrow:first-child {
   display: grid;
   place-content: center;
   justify-items: center;
-  background: #b9f06e;
-  color: #0f2f29;
+  background: #00d387;
+  color: #102a4f;
   font-size: clamp(26px, 5vw, 40px);
 }
 .orbit-core small {
@@ -1495,7 +1503,7 @@ main > .panel > .eyebrow:first-child {
 .space-img {
   position: absolute;
   inset: -7%;
-  background: #02080a image-set(url(/img/space-sm.jpg) 1x, url(/img/space.jpg) 2x) center / cover no-repeat;
+  background: #0a1d38 image-set(url(/img/space-sm.jpg) 1x, url(/img/space.jpg) 2x) center / cover no-repeat;
   transform: translate3d(calc(var(--mx) * -26px), calc(var(--my) * -18px), 0) scale(1.04);
   will-change: transform;
 }
@@ -1517,7 +1525,7 @@ main > .panel > .eyebrow:first-child {
 }
 .stars.s2 {
   background-image:
-    radial-gradient(2px 2px at 60px 90px, #b9f06e, transparent),
+    radial-gradient(2px 2px at 60px 90px, #00d387, transparent),
     radial-gradient(1.8px 1.8px at 200px 40px, #fff, transparent),
     radial-gradient(1.2px 1.2px at 130px 200px, #fff, transparent);
   background-size: 340px 280px;
@@ -1574,7 +1582,7 @@ main > .panel > .eyebrow:first-child {
   display: none !important;
 }
 .hot-connector-popup .connect-item:focus-visible {
-  outline: 3px solid #27a786;
+  outline: 3px solid #00c1de;
   outline-offset: 2px;
 }
 
@@ -1606,7 +1614,7 @@ form > .cb:first-child {
   border-color: var(--muted);
 }
 .cb-field:focus-within {
-  outline: 3px solid #27a786;
+  outline: 3px solid #00c1de;
   outline-offset: 2px;
 }
 /* The field draws the focus ring, so the bare input inside it does not draw a second one. */
@@ -1672,7 +1680,7 @@ form > .cb:first-child {
   display: none;
 }
 .cb.is-disabled .cb-field {
-  background: #f1f4f1;
+  background: #eef3f8;
   cursor: not-allowed;
 }
 .cb.is-disabled .cb-field:hover {
@@ -1702,8 +1710,8 @@ form > .cb:first-child {
   height: 28px;
   border-radius: 50%;
   overflow: hidden;
-  background: #dcebdc;
-  color: #315945;
+  background: #d5eaf2;
+  color: #0b4d6b;
   font-size: 12px;
   font-weight: 600;
 }
@@ -1715,7 +1723,7 @@ form > .cb:first-child {
 .cb-tone1 { background: #e1eefb; color: #316ca7; }
 .cb-tone2 { background: #fff0dd; color: #995f15; }
 .cb-tone3 { background: #ecedf5; color: #5f698b; }
-.cb-tone4 { background: #e9f2ec; color: #5a7160; }
+.cb-tone4 { background: #e3f1f6; color: #46647a; }
 .cb-field .cb-avatar {
   width: 24px;
   height: 24px;
@@ -1732,7 +1740,7 @@ form > .cb:first-child {
   border: 1px solid var(--card-line);
   border-radius: var(--r-control);
   background: #fff;
-  box-shadow: 0 8px 24px rgba(23, 63, 53, 0.12);
+  box-shadow: 0 8px 24px rgba(16, 42, 79, 0.12);
 }
 .cb-pop[hidden] {
   display: none;
@@ -1745,10 +1753,10 @@ form > .cb:first-child {
   overscroll-behavior: contain;
   list-style: none;
   scrollbar-width: thin;
-  scrollbar-color: #a9b8ad transparent;
+  scrollbar-color: #9fb1c6 transparent;
 }
 .cb-list::-webkit-scrollbar { width: 8px; }
-.cb-list::-webkit-scrollbar-thumb { background: #a9b8ad; border-radius: 4px; }
+.cb-list::-webkit-scrollbar-thumb { background: #9fb1c6; border-radius: 4px; }
 .cb-list::-webkit-scrollbar-track { background: transparent; }
 .cb-list[hidden] {
   display: none;
@@ -1769,7 +1777,7 @@ form > .cb:first-child {
 }
 /* Keyboard/pointer position: fill plus an inset edge, so it does not rely on colour alone. */
 .cb-list [role="option"].is-active {
-  background: #eaf3e6;
+  background: #e6f7f3;
   box-shadow: inset 0 0 0 2px var(--action);
 }
 .cb-main {
@@ -1945,4 +1953,44 @@ main > * {
   .stars {
     transform: none !important;
   }
+}
+
+/* ---- Sign in, flat variant: light hero with a plain invoice, no space scene or orbit ---- */
+.login-hero {
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--card-line);
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  padding: 56px 48px;
+}
+.login-hero .eyebrow { color: var(--action); font-weight: 600; }
+.login-hero .eyebrow .ni-logo { filter: invert(1) brightness(0.3); }
+.login-hero h1 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -0.025em; color: var(--ink); }
+.login-hero h1 em { color: var(--action); }
+.login-hero .muted { color: var(--muted); font-size: 15px; }
+.inv-mock {
+  background: #fff;
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(16, 42, 79, 0.06);
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+}
+.inv-head { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
+.inv-status { color: var(--action); background: var(--hover); padding: 2px 8px; border-radius: 6px; font-size: 12px; }
+.inv-from { color: var(--muted); margin: 4px 0 18px; }
+.inv-lines { margin: 0; }
+.inv-lines div { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--card-line); }
+.inv-lines dt, .inv-lines dd { margin: 0; }
+.inv-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 16px; border-top: 1px solid var(--ink); }
+.inv-total strong { font-size: 18px; }
+.inv-paid { display: flex; align-items: center; gap: 8px; color: var(--muted); padding: 8px 10px; background: var(--raised); border-radius: 6px; }
+.inv-paid.to { margin-top: 6px; }
+.inv-paid.to b { color: var(--ink); }
+@media (max-width: 860px) {
+  .login-hero { grid-template-columns: minmax(0, 1fr); padding: 32px 20px; gap: 28px; }
+  .inv-mock { min-width: 0; }
 }

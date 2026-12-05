@@ -91,7 +91,7 @@ function shortAccount(a: string): string {
   return a.length > 22 ? `${a.slice(0, 10)}…${a.slice(-8)}` : a;
 }
 
-const brand = `<a class="brand" href="#/" aria-label="FrenzyPay home"><span class="brandmark">f</span>frenzypay<span class="dot">.</span></a>`;
+const brand = `<a class="brand" href="#/" aria-label="FrenzyPay home"><img class="brandmark" src="/img/logo.png" alt="" width="36" height="36" />frenzypay<span class="dot">.</span></a>`;
 const footer = `<footer><span>Non-custodial: FrenzyPay never holds your keys or funds.</span><span class="powered-inline">Powered by <img class="ni-logo dark" src="/img/near-intents.png" alt="NEAR Intents" /></span></footer>`;
 
 const current = (route: Route, id: string) => (route.nav === id ? ' aria-current="page"' : "");

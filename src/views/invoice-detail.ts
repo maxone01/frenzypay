@@ -30,7 +30,7 @@ export function paymentsHtml(p: Payments, symbol: string): string {
       a.amountOutFormatted && RECEIVED.has(a.outcome ?? "")
         ? `<p class="fine">Received ${esc(a.amountOutFormatted)} ${esc(symbol)}</p>`
         : a.outcome === "mismatch"
-          ? `<p class="fine">Not received by your account — needs review</p>`
+          ? `<p class="fine">Not received by your account. Needs review</p>`
           : ""
     }${a.destinationTxHashes.length ? `<p class="fine">Settlement: ${txLinks(a.destinationTxHashes)}</p>` : ""}${
       a.originTxHashes.length ? `<p class="fine">Deposit tx: ${a.originTxHashes.map((h) => `<code>${esc(h)}</code>`).join(" ")}</p>` : ""

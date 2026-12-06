@@ -225,7 +225,7 @@ ${done ? `<p class="muted" role="status">Status: ${esc(a.status.replaceAll("_", 
     q<HTMLFormElement>("#pay-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       refund = q<HTMLInputElement>("#pay-refund")!.value.trim();
-      if (!chosen) return fail("Choose a token to pay with.");
+      if (!chosen) return fail("Pick a token from the list first. Click the Token field, then click one of the rows.");
       if (!refund) return fail("Enter a refund address.");
       busy = true;
       error = "";

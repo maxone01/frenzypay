@@ -42,7 +42,7 @@ async function mockApi(page: Page, payments: Record<string, unknown>[] = [], pai
 }
 
 async function createAndIssue(page: Page, clientEmail = "") {
-  await page.goto("/#/invoices");
+  await page.goto("/app/#/invoices");
   await page.getByRole("link", { name: "+ New invoice" }).click();
   await page.locator("#invoice-number").fill("DEMO-001");
   await page.locator("#invoice-issuer").fill("Example Studio");
@@ -61,7 +61,7 @@ async function createAndIssue(page: Page, clientEmail = "") {
 
 test("token select offers only USDC and USDT", async ({ page }) => {
   await mockApi(page);
-  await page.goto("/#/invoices/new");
+  await page.goto("/app/#/invoices/new");
   await expect(page.locator("#invoice-token option")).toHaveText(["USDC", "USDT"]);
 });
 
@@ -132,7 +132,7 @@ test("owner sees a mismatch with no received amount as not received by their acc
 
 test("the invoice list says payment status updates when an invoice is opened", async ({ page }) => {
   await mockApi(page);
-  await page.goto("/#/invoices");
+  await page.goto("/app/#/invoices");
   await expect(page.getByText("Payment status updates when you open an invoice.")).toBeVisible();
 });
 
@@ -196,7 +196,7 @@ const CHAIN_ON = { writes: true, network: "mainnet", contractId: "frenzypay.maxk
 test("on-chain off (default): no notice and no On-chain row", async ({ page }) => {
   await mockApi(page);
   await page.route("**/api/chain/config", (r) => r.fulfill({ json: { writes: false, network: "mainnet" } }));
-  await page.goto("/#/invoices/new");
+  await page.goto("/app/#/invoices/new");
   await expect(page.locator("#invoice-form")).toBeVisible();
   await expect(page.locator(".chain-notice")).toHaveCount(0);
   await createAndIssue(page);
@@ -210,7 +210,7 @@ test("on-chain on: Why public notice before issuing, then an On-chain row with t
   await page.route(/\/api\/chain\/invoice\/[^/]+$/, (r) =>
     r.fulfill({ json: { status: "confirmed", synced: "issued", tx: "TxHash1", txUrl: "https://nearblocks.io/txns/TxHash1", canPublish: false, network: "mainnet" } }),
   );
-  await page.goto("/#/invoices/new");
+  await page.goto("/app/#/invoices/new");
   await expect(page.locator("#chain-notice")).toContainText("permanent and visible to anyone");
   await createAndIssue(page);
   const row = page.locator("#chain-row");

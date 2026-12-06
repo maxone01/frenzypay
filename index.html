@@ -7,12 +7,137 @@
     <meta name="theme-color" content="#102a4f" />
     <meta
       name="description"
-      content="Non-custodial invoicing and treasury on NEAR Intents: get paid in USDC or USDT from any chain into your own Intents account, then swap, pay bills, run payroll and withdraw, with every outflow signed in your wallet."
+      content="Send an invoice in USDC or USDT. Your client pays with any token on any chain, and the money lands in your own NEAR Intents account. Non-custodial."
     />
-    <title>FrenzyPay: get paid from any chain</title>
+    <meta property="og:title" content="FrenzyPay: invoices that settle onchain" />
+    <meta property="og:description" content="Get paid from any chain into your own account. We never hold your keys or funds." />
+    <title>FrenzyPay: invoices that settle onchain</title>
   </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+  <body class="lp">
+    <script type="module" src="/landing/landing.ts"></script>
+    <header class="lp-top">
+      <div class="lp-wrap lp-top-in">
+        <a class="lp-brand" href="/" aria-label="FrenzyPay home"><img src="/img/logo.png" alt="" width="34" height="34" />frenzypay<span>.</span></a>
+        <nav class="lp-nav" aria-label="Page sections">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#security">Security</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="lp-btn lp-btn-sm" href="/app/">Launch app</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="lp-hero">
+        <div class="lp-wrap lp-hero-in">
+          <div class="lp-hero-copy">
+            <p class="lp-eyebrow">Invoices that settle onchain</p>
+            <h1>Get paid from <em>any chain</em>,<br />into your own account</h1>
+            <p class="lp-lead">Send an invoice in USDC or USDT. Your client pays with whatever token they already hold. It arrives in your NEAR Intents account, and FrenzyPay never touches your keys or your money.</p>
+            <div class="lp-cta">
+              <a class="lp-btn" href="/app/">Launch app</a>
+              <a class="lp-btn lp-btn-ghost" href="#how">See how it works</a>
+            </div>
+            <p class="lp-note">Sign in with a NEAR wallet (Meteor, HOT) or an EVM wallet like MetaMask. Signing in is a message, not a transaction.</p>
+          </div>
+          <div class="lp-mock" aria-hidden="true">
+            <div class="lp-mock-head"><span>Invoice 0042</span><span class="lp-pill">Paid</span></div>
+            <div class="lp-mock-from">Studio Kopi, Bandung</div>
+            <dl>
+              <div><dt>Brand identity, 2 rounds</dt><dd>900.00</dd></div>
+              <div><dt>Packaging files</dt><dd>300.00</dd></div>
+            </dl>
+            <div class="lp-mock-total"><span>Total</span><strong>1,200.00 USDC</strong></div>
+            <div class="lp-mock-line"><img src="/img/tokens/eth.svg" alt="" width="18" height="18" />Client paid with 0.34 ETH</div>
+            <div class="lp-mock-line">Settled to <b>studiokopi.near</b></div>
+            <p class="lp-mock-cap">Example invoice</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-strip" aria-label="Supported assets">
+        <div class="lp-wrap lp-strip-in">
+          <span>Invoice in</span>
+          <span class="lp-chip"><img src="/img/tokens/usdc.svg" alt="" width="18" height="18" />USDC</span>
+          <span class="lp-chip"><img src="/img/tokens/usdt.svg" alt="" width="18" height="18" />USDT</span>
+          <span class="lp-sep">Paid from</span>
+          <span class="lp-chip"><img src="/img/tokens/eth.svg" alt="" width="18" height="18" />Ethereum</span>
+          <span class="lp-chip"><img src="/img/tokens/btc.svg" alt="" width="18" height="18" />Bitcoin</span>
+          <span class="lp-chip"><img src="/img/tokens/sol.svg" alt="" width="18" height="18" />Solana</span>
+          <span class="lp-chip"><img src="/img/tokens/near.png" alt="" width="18" height="18" />NEAR</span>
+          <span class="lp-more">and more</span>
+        </div>
+      </section>
+
+      <section class="lp-sec" id="how">
+        <div class="lp-wrap">
+          <h2>Three steps, no back and forth</h2>
+          <ol class="lp-steps">
+            <li><span class="lp-num">1</span><h3>Write the invoice</h3><p>Add your client, line items and a due date. Choose USDC or USDT as the amount you want to receive. Save it as a draft until it looks right, then issue it.</p></li>
+            <li><span class="lp-num">2</span><h3>Share the link</h3><p>Every issued invoice has its own payment link. Your client opens it, sees what they owe, and picks the token and chain they want to pay from. No account needed on their side.</p></li>
+            <li><span class="lp-num">3</span><h3>Money lands with you</h3><p>The payment is swapped and settled through NEAR Intents into your own Intents account. The invoice flips to Paid, and you can swap, withdraw or pay out from there.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="lp-sec lp-sec-alt" id="features">
+        <div class="lp-wrap">
+          <h2>Everything after the invoice, too</h2>
+          <p class="lp-sub">Getting paid is the start. The rest of the money stuff lives in the same place.</p>
+          <div class="lp-grid">
+            <article><h3>Invoices</h3><p>Drafts, issued, paid. Each invoice has a public link and a clear status, so you always know who owes what.</p></article>
+            <article><h3>Pay with anything</h3><p>Your client chooses the token and the chain. You still receive the stablecoin you asked for.</p></article>
+            <article><h3>Bills</h3><p>Paying a FrenzyPay invoice yourself? Paste the link, review the amount, and sign it from your balance.</p></article>
+            <article><h3>Payroll</h3><p>Upload a CSV or pick saved payees and pay a batch. Lines go out one at a time, each with its own status.</p></article>
+            <article><h3>Swap</h3><p>Move your balance between tokens inside your Intents account when you need a different asset.</p></article>
+            <article><h3>Withdraw</h3><p>Send funds out to an address on the chain you choose. You review it first, then approve it in your wallet.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-sec" id="security">
+        <div class="lp-wrap lp-sec-two">
+          <div>
+            <h2>Your keys stay with you</h2>
+            <p class="lp-sub">FrenzyPay is non-custodial. There is no FrenzyPay wallet holding your balance.</p>
+          </div>
+          <ul class="lp-checks">
+            <li><b>Funds go to your account.</b> Payments settle into an Intents account that belongs to you, not to us.</li>
+            <li><b>You sign every outflow.</b> Swaps, bills, payroll and withdrawals each end in a review and a wallet signature.</li>
+            <li><b>Sign-in is a message.</b> Connecting your wallet signs a short text. No transaction, no gas.</li>
+            <li><b>Powered by NEAR Intents.</b> Cross-chain settlement runs on NEAR Intents, so there is no bridge for you to manage.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="lp-sec lp-sec-alt" id="faq">
+        <div class="lp-wrap lp-faq-wrap">
+          <h2>Questions people ask</h2>
+          <div class="lp-faq">
+            <details><summary>Does my client need a FrenzyPay account?</summary><p>No. They open the payment link, choose how they want to pay, and send. Only you need to sign in.</p></details>
+            <details><summary>Which wallets can I sign in with?</summary><p>NEAR wallets such as Meteor and HOT, and browser wallets like MetaMask. For EVM wallets, regular accounts work. Smart-contract wallets do not, because sign-in is verified from the signature.</p></details>
+            <details><summary>What do I receive: the token my client paid with?</summary><p>No. You receive the invoice currency, USDC or USDT, in your Intents account. The conversion happens during settlement.</p></details>
+            <details><summary>Does FrenzyPay ever hold my funds?</summary><p>No. Funds sit in your own Intents account. Anything that moves money out needs your wallet signature.</p></details>
+            <details><summary>What does it cost?</summary><p>FrenzyPay does not add a fee line to your invoices. The payer sees the exact amount they will send before they confirm, and network costs depend on the chain they pay from.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-final">
+        <div class="lp-wrap">
+          <h2>Send your first invoice in a few minutes</h2>
+          <p>Connect a wallet, write an invoice, share the link.</p>
+          <a class="lp-btn lp-btn-light" href="/app/">Launch app</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lp-foot">
+      <div class="lp-wrap lp-foot-in">
+        <span>Non-custodial: FrenzyPay never holds your keys or funds.</span>
+        <span class="lp-powered">Powered by <img src="/img/near-intents.png" alt="NEAR Intents" height="14" /></span>
+      </div>
+    </footer>
   </body>
 </html>

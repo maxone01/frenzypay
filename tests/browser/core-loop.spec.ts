@@ -84,13 +84,13 @@ test("core loop: sign in, invoice, payer pays, balance, withdraw", async ({ page
     expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await p.evaluate(() => window.innerWidth));
 
   // 1. Sign in
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await page.getByRole("button", { name: "Connect EVM wallet" }).click();
   await expect(page.locator(".account-chip")).toContainText("0xabcd…ef01");
   await noOverflow(page);
 
   // 2. Create and issue an invoice
-  await page.goto("/#/invoices/new");
+  await page.goto("/app/#/invoices/new");
   await page.locator("#invoice-number").fill("DEMO-001");
   await page.locator("#invoice-issuer").fill("Example Studio");
   await page.locator("#invoice-client").fill("Demo Client");
@@ -125,13 +125,13 @@ test("core loop: sign in, invoice, payer pays, balance, withdraw", async ({ page
   }
 
   // 4. Owner sees the balance and the paid invoice
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator("#home-cards")).toContainText("0.7 USDC");
   await expect(page.locator("#home-recent")).toContainText("DEMO-001");
   await noOverflow(page);
 
   // 5. Withdraw part of it
-  await page.goto("/#/withdraw");
+  await page.goto("/app/#/withdraw");
   await pickToken(page, "wd-dest", "arb", "USDC, Arbitrum");
   await page.locator("#wd-amount").fill("0.5");
   await page.getByLabel("Destination address on Arbitrum (arb)").fill(DEST);

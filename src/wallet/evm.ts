@@ -16,10 +16,25 @@ function utf8Hex(s: string): string {
   return "0x" + Array.from(new TextEncoder().encode(s), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+const ADDR = /^0x[0-9a-fA-F]{40}$/;
+const pickAddr = (v: unknown): string | undefined => {
+  const list = Array.isArray(v) ? v : v && typeof v === "object" && "accounts" in v ? (v as { accounts: unknown }).accounts : [];
+  return Array.isArray(list) ? list.find((a): a is string => typeof a === "string" && ADDR.test(a)) : undefined;
+};
+
 export async function connectEvm(): Promise<string> {
-  const accounts = (await provider().request({ method: "eth_requestAccounts" })) as unknown;
-  const first = Array.isArray(accounts) ? accounts[0] : undefined;
-  if (typeof first !== "string" || !/^0x[0-9a-fA-F]{40}$/.test(first)) throw new Error("The wallet did not return an account.");
+  const p = provider();
+  let first = pickAddr(await p.request({ method: "eth_requestAccounts" }));
+  // Some wallets (Brave Wallet, in-app browsers) answer with an empty list until the site has permission.
+  if (!first) {
+    try {
+      await p.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] });
+    } catch (e) {
+      if ((e as { code?: unknown })?.code === 4001) throw e;
+    }
+    first = pickAddr(await p.request({ method: "eth_accounts" }));
+  }
+  if (!first) throw new Error("Your wallet returned no account. Unlock it, make sure it has an EVM account, and allow this site to see it, then try again.");
   current = first.toLowerCase();
   return current;
 }

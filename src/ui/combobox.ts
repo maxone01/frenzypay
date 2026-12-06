@@ -174,6 +174,18 @@ ${avatarHtml(it.symbol)}<span class="cb-main"><strong>${esc(it.symbol)}</strong>
     document.addEventListener("pointerdown", onDocPointer, true);
   }
 
+  /** Typed text that matches exactly one token counts as a choice, so leaving the field does not discard it. */
+  function autoPick(): boolean {
+    if (!typed) return false;
+    const q = input.value.trim();
+    if (!q) return false;
+    const m = filterItems(o.items, q);
+    const pick = m.length === 1 ? m[0] : undefined;
+    if (!pick || pick.value === o.value) return false;
+    commit(pick.value);
+    return true;
+  }
+
   /** Close and put the committed selection back into the input. */
   function close() {
     document.removeEventListener("pointerdown", onDocPointer, true);
@@ -263,7 +275,7 @@ ${avatarHtml(it.symbol)}<span class="cb-main"><strong>${esc(it.symbol)}</strong>
         close();
         break;
       case "Tab":
-        close();
+        if (!autoPick()) close();
         break;
     }
   });
@@ -296,6 +308,6 @@ ${avatarHtml(it.symbol)}<span class="cb-main"><strong>${esc(it.symbol)}</strong>
   });
 
   root.addEventListener("focusout", (e) => {
-    if (!root.contains(e.relatedTarget as Node | null)) close();
+    if (!root.contains(e.relatedTarget as Node | null) && !autoPick()) close();
   });
 }

@@ -60,7 +60,7 @@ async function mock(
 
 test("payer picks a token and gets exact instructions without signing in", async ({ page }) => {
   const seen = await mock(page);
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("heading", { name: "Pay 0.7 USDC" })).toBeVisible();
   await expect(page.getByText("Paid to alice.near on NEAR Intents")).toBeVisible();
   await expect(page.getByText("Demo <Client>")).toBeVisible();
@@ -90,7 +90,7 @@ test("payer picks a token and gets exact instructions without signing in", async
 
 test("an expired quote hides the deposit address and offers a new one", async ({ page }) => {
   await mock(page, "issued", new Date(Date.now() + 2000).toISOString());
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", "arb", "USDC, Arbitrum");
   await page.getByLabel("Refund address on arb").fill(REFUND);
   await page.getByRole("button", { name: "Get payment instructions" }).click();
@@ -103,7 +103,7 @@ test("an expired quote hides the deposit address and offers a new one", async ({
 test("a bad refund address surfaces the server error", async ({ page }) => {
   await mock(page);
   await page.route("**/quote", (r) => r.fulfill({ status: 400, json: { error: "Enter a valid arb refund address." } }));
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", "arb", "USDC, Arbitrum");
   await page.getByLabel("Refund address on arb").fill("alice.near");
   await page.getByRole("button", { name: "Get payment instructions" }).click();
@@ -113,7 +113,7 @@ test("a bad refund address surfaces the server error", async ({ page }) => {
 for (const [status, text] of [["paid", "This invoice is paid in full"], ["cancelled", "This invoice was cancelled"]] as const) {
   test(`${status} invoices show their state and no form`, async ({ page }) => {
     await mock(page, status);
-    await page.goto("/#/pay/pub1");
+    await page.goto("/app/#/pay/pub1");
     await expect(page.getByText(text)).toBeVisible();
     await expect(page.locator("#pay-form")).toHaveCount(0);
   });
@@ -121,7 +121,7 @@ for (const [status, text] of [["paid", "This invoice is paid in full"], ["cancel
 
 test("an open attempt from the server resumes without session storage", async ({ page }) => {
   await mock(page, "issued", undefined, () => ({ invoiceStatus: "issued", attempts: [pending()] }));
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.locator("#pay-amount")).toHaveText("0.71018 USDC");
   await expect(page.locator("#pay-address")).toHaveText("0xDEPOSIT");
   await expect(page.locator("#pay-form")).toHaveCount(0);
@@ -137,7 +137,7 @@ test("polls every 10 s: pending → processing → paid with a NEAR explorer lin
         ? { invoiceStatus: "issued", attempts: [pending({ status: "PROCESSING" })] }
         : { invoiceStatus: "paid", attempts: [pending({ status: "SUCCESS", outcome: "paid", destinationTxHashes: [NEAR_TX] })] },
   );
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.locator("#pay-address")).toBeVisible();
   const initial = seen.status; // the router may mount public views twice while the session loads
   phase = 1;
@@ -158,21 +158,21 @@ test("polls every 10 s: pending → processing → paid with a NEAR explorer lin
 
 test("a refunded attempt shows a notice and the form again", async ({ page }) => {
   await mock(page, "issued", undefined, () => ({ invoiceStatus: "issued", attempts: [pending({ status: "REFUNDED", outcome: "refunded" })] }));
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("alert").filter({ hasText: "refunded to your refund address" })).toBeVisible();
   await expect(page.locator("#pay-form")).toBeVisible();
 });
 
 test("does not show instructions without a formatted amount", async ({ page }) => {
   await mock(page, "issued", undefined, () => ({ invoiceStatus: "issued", attempts: [pending({ amountInFormatted: "", symbol: "", blockchain: "" })] }));
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("alert").filter({ hasText: "Do not send funds until it is shown" })).toBeVisible();
   await expect(page.locator("#pay-amount")).toHaveCount(0);
 });
 
 test("XSS-shaped upstream values are escaped", async ({ page }) => {
   await mock(page, "paid", undefined, () => ({ invoiceStatus: "paid", attempts: [pending({ status: "SUCCESS", outcome: "paid", destinationTxHashes: ["<img src=x onerror=alert(1)>"] })] }));
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByText("<img src=x onerror=alert(1)>")).toBeVisible();
   await expect(page.locator('img[src="x"]')).toHaveCount(0);
 });
@@ -184,7 +184,7 @@ const saveOwn = (page: Page) =>
 
 test("a mismatched SUCCESS asks the payer to contact the business and never says refunded", async ({ page }) => {
   await mock(page, "issued", undefined, () => ({ invoiceStatus: "issued", attempts: [pending({ status: "SUCCESS", outcome: "mismatch" })] }));
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("alert").filter({ hasText: MISMATCH })).toBeVisible();
   await expect(page.getByText(/returned to your refund address|refunded to your refund address/)).toHaveCount(0);
 });
@@ -194,7 +194,7 @@ test("polling: processing → mismatch shows the contact-the-business notice", a
   let phase = 0;
   await mock(page, "issued", undefined, () =>
     ({ invoiceStatus: "issued", attempts: [phase === 0 ? pending({ status: "PROCESSING" }) : pending({ status: "SUCCESS", outcome: "mismatch" })] }));
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("heading", { name: "Processing" })).toBeVisible();
   phase = 1;
   await page.clock.runFor(10_000);
@@ -205,7 +205,7 @@ test("polling: processing → mismatch shows the contact-the-business notice", a
 test("the payer's own extra payment on a paid invoice says so; other visitors do not see it", async ({ page }) => {
   const body = () => ({ invoiceStatus: "paid", attempts: [pending({ status: "SUCCESS", outcome: "duplicate" }), pending({ depositAddress: "0xFIRST", status: "SUCCESS", outcome: "paid" })] });
   await mock(page, "paid", undefined, body);
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("heading", { name: "Paid, thank you" })).toBeVisible();
   await expect(page.getByText(EXTRA)).toHaveCount(0);
   await saveOwn(page);
@@ -216,7 +216,7 @@ test("the payer's own extra payment on a paid invoice says so; other visitors do
 test("the payer's own payment after cancel says it was received as an extra payment", async ({ page }) => {
   await saveOwn(page);
   await mock(page, "cancelled", undefined, () => ({ invoiceStatus: "cancelled", attempts: [pending({ status: "SUCCESS", outcome: "after_cancel" })] }));
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("heading", { name: "Cancelled" })).toBeVisible();
   await expect(page.getByRole("alert").filter({ hasText: EXTRA })).toBeVisible();
 });
@@ -228,7 +228,7 @@ test("polling: own processing attempt becomes duplicate when another payment won
     phase === 0
       ? { invoiceStatus: "issued", attempts: [pending({ status: "PROCESSING" })] }
       : { invoiceStatus: "paid", attempts: [pending({ status: "SUCCESS", outcome: "duplicate" }), pending({ depositAddress: "0xFIRST", status: "SUCCESS", outcome: "paid" })] });
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("heading", { name: "Processing" })).toBeVisible();
   phase = 1;
   await page.clock.runFor(10_000);

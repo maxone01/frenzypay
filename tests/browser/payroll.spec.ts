@@ -93,7 +93,7 @@ const quoted = (calls: { path: string }[]) => calls.map((c) => /lines\/(\d+)\/qu
 
 test("CSV upload: preview highlights bad lines, nothing can be created until they are fixed", async ({ page }) => {
   const { calls } = await setup(page);
-  await page.goto("/#/payroll");
+  await page.goto("/app/#/payroll");
   await expect(page.locator("#batch-list")).toContainText("Sept <b>run</b>");
   await expect(page.locator("#batch-list")).toContainText("3/5 sent");
   await expect(page.locator("#batch-list b")).toHaveCount(0);
@@ -119,7 +119,7 @@ test("CSV upload: preview highlights bad lines, nothing can be created until the
 
 test("line errors returned by the server are highlighted in the preview", async ({ page }) => {
   await setup(page, { createError: { error: "Fix the highlighted lines.", lineErrors: [{ line: 2, message: "Choose an account other than your own" }] } });
-  await page.goto("/#/payroll");
+  await page.goto("/app/#/payroll");
   await page.locator("#batch-title").fill("October");
   await page.locator("#csv-file").setInputFiles({ name: "pay.csv", mimeType: "text/csv", buffer: Buffer.from([HEADER, `Ana,near-intents,USDC,${ADDR},1`].join("\n")) });
   await page.locator("#batch-create").click();
@@ -130,7 +130,7 @@ test("line errors returned by the server are highlighted in the preview", async 
 
 test("send all: one signature per line, stops on a wallet rejection, sent lines are never re-sent", async ({ page }) => {
   const { calls } = await setup(page, { rejectSigns: [2] });
-  await page.goto("/#/payroll/p1");
+  await page.goto("/app/#/payroll/p1");
   await expect(page.getByRole("heading", { name: "October <i>pay</i>" })).toBeVisible();
   await expect(page.locator("#batch-progress")).toHaveText("0/3 sent, 3 awaiting");
   await expect(page.locator("#line-1")).toContainText("Ana <b>A</b>");
@@ -160,7 +160,7 @@ test("send all: one signature per line, stops on a wallet rejection, sent lines 
 
 test("a failed line can be retried on its own", async ({ page }) => {
   const { calls } = await setup(page, { states: ["sent", "failed", "sent"] });
-  await page.goto("/#/payroll/p1");
+  await page.goto("/app/#/payroll/p1");
   await expect(page.locator("#batch-progress")).toHaveText("2/3 sent, 1 failed");
   await expect(page.locator("#line-1 button")).toHaveCount(0);
   await page.locator("#line-2").getByRole("button", { name: "Retry" }).click();
@@ -172,7 +172,7 @@ test("a failed line can be retried on its own", async ({ page }) => {
 
 test("send all sends only never-sent lines and open quotes; a failed line is retried only with its own button", async ({ page }) => {
   const { calls } = await setup(page, { states: ["failed", "unsent", "awaiting"] });
-  await page.goto("/#/payroll/p1");
+  await page.goto("/app/#/payroll/p1");
   await page.getByRole("button", { name: "Send all" }).click();
   await expect(page.locator("#batch-confirm h2")).toHaveText("Send 2 payments");
   await page.locator("#run-confirm").check();

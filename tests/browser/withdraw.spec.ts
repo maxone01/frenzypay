@@ -71,7 +71,7 @@ async function setup(page: Page, opts: { statuses?: string[] } = {}) {
 }
 
 async function fillForm(page: Page) {
-  await page.goto("/#/withdraw");
+  await page.goto("/app/#/withdraw");
   await expect(page.getByRole("heading", { name: "Withdraw" })).toBeVisible();
   await expect(page.getByText("Exchange deposit address or your wallet; check the network matches")).toBeVisible();
   // Unsupported chains are not offered.

@@ -18,7 +18,7 @@ const invoice = (i: number) => ({
 
 test("the footer sits at the bottom of the viewport on a short page", async ({ page }) => {
   await setup(page, []);
-  await page.goto("/#/withdraw");
+  await page.goto("/app/#/withdraw");
   const footer = page.locator(".page > footer");
   await expect(footer).toContainText("Non-custodial");
   const box = (await footer.boundingBox())!;
@@ -28,7 +28,7 @@ test("the footer sits at the bottom of the viewport on a short page", async ({ p
 
 test("the footer follows the content on a long page", async ({ page }) => {
   await setup(page, Array.from({ length: 40 }, (_, i) => invoice(i)));
-  await page.goto("/#/invoices");
+  await page.goto("/app/#/invoices");
   await expect(page.locator("#content")).toContainText("Customer 39");
   const content = (await page.locator("#content").boundingBox())!;
   const footer = (await page.locator(".page > footer").boundingBox())!;
@@ -37,14 +37,14 @@ test("the footer follows the content on a long page", async ({ page }) => {
 
 test("an empty balance points to creating an invoice", async ({ page }) => {
   await setup(page, []);
-  await page.goto("/#/withdraw");
+  await page.goto("/app/#/withdraw");
   await page.getByRole("link", { name: "Create an invoice" }).click();
   await expect(page).toHaveURL(/#\/invoices\/new$/);
 });
 
 test("nav icons are SVG and hidden from assistive tech", async ({ page }) => {
   await setup(page, []);
-  await page.goto("/#/withdraw");
+  await page.goto("/app/#/withdraw");
   const icons = page.locator("a.nav > span");
   await expect(icons).toHaveCount(6);
   for (const span of await icons.all()) {

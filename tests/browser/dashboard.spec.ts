@@ -33,7 +33,7 @@ async function mock(page: Page, failing: string[] = [], bills: unknown[] = []) {
 
 test("dashboard tiles, escaped activity feed and links", async ({ page }) => {
   const calls = await mock(page);
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator("#home-total")).toContainText("$2.50");
   await expect(page.locator("#home-pay")).toContainText("No scheduled bills");
   expect(calls).toContain("/api/bills?status=scheduled");
@@ -50,7 +50,7 @@ test("dashboard tiles, escaped activity feed and links", async ({ page }) => {
 
 test("an activity failure does not blank the other tiles", async ({ page }) => {
   await mock(page, ["/api/activity"]);
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator("#home-activity")).toContainText("Upstream down");
   await expect(page.locator("#home-total")).toContainText("$2.50");
   await expect(page.locator("#home-cards")).toContainText("2.5 USDC");
@@ -59,7 +59,7 @@ test("an activity failure does not blank the other tiles", async ({ page }) => {
 
 test("a month failure leaves the feed visible", async ({ page }) => {
   await mock(page, ["/api/activity?summary=month"]);
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator("#home-month")).toContainText("Upstream down");
   await expect(page.locator("#home-activity")).toContainText("Withdrawal to sol");
 });
@@ -71,13 +71,13 @@ test("payables: scheduled bills due within 14 days per token, with the overdue c
     bill("c", day(40), "9000000"),
     bill("d", day(1), "1", { destinationAsset: "nep141:wrap.near", symbol: "wNEAR", decimals: 24 }),
   ]);
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator("#home-pay")).toContainText("1.75 USDC + 0.000000000000000000000001 wNEAR");
   await expect(page.locator("#home-pay")).toContainText("3 bills due in the next 14 days · 1 overdue");
 });
 
 test("payables: scheduled bills none of which are due soon", async ({ page }) => {
   await mock(page, [], [bill("c", day(40), "9000000")]);
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator("#home-pay")).toContainText("Nothing due in the next 14 days.");
 });

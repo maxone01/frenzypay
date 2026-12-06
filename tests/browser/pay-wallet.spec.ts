@@ -97,7 +97,7 @@ async function installWallet(page: Page, opts: WalletOpts) {
 const walletCalls = (page: Page) => page.evaluate(() => (window as unknown as { __eth: { method: string; params?: unknown[] }[] }).__eth);
 
 async function getInstructions(page: Page, query: string, option: string) {
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", query, option);
   await page.getByLabel(/^Refund address on /).fill(REFUND);
   await page.getByRole("button", { name: "Get payment instructions" }).click();
@@ -195,7 +195,7 @@ test("without a browser wallet: no Pay button, an EIP-681 link, and the copy fal
 test("chains without wallet support here keep the manual flow and say so", async ({ page }) => {
   await mockApi(page);
   await installWallet(page, { chainId: "0x1" });
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", "sol", "SOL, Solana");
   await page.getByLabel("Refund address on sol").fill("4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T");
   await page.getByRole("button", { name: "Get payment instructions" }).click();

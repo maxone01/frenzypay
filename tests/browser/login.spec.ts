@@ -23,7 +23,7 @@ async function mockApi(page: Page, me: () => { status: number; json: unknown }) 
 
 test("signed-out home shows the wallet login", async ({ page }) => {
   await mockApi(page, () => ({ status: 401, json: { error: "Not signed in" } }));
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.getByRole("button", { name: "Connect NEAR wallet" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Connect EVM wallet" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toHaveCount(0);
@@ -35,7 +35,7 @@ test("Connect NEAR wallet opens near-connect's modal with the pinned wallets, ke
     if (!/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(r.url()) && !r.url().startsWith("data:")) external.push(r.url());
   });
   await mockApi(page, () => ({ status: 401, json: { error: "Not signed in" } }));
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await page.getByRole("button", { name: "Connect NEAR wallet" }).click();
   const dialog = page.getByRole("dialog", { name: "Choose a NEAR wallet" });
   await expect(dialog).toBeVisible();
@@ -57,9 +57,9 @@ test("Connect NEAR wallet opens near-connect's modal with the pinned wallets, ke
 
 test("private routes require sign-in; the pay page does not", async ({ page }) => {
   await mockApi(page, () => ({ status: 401, json: { error: "Not signed in" } }));
-  await page.goto("/#/invoices");
+  await page.goto("/app/#/invoices");
   await expect(page.getByRole("button", { name: "Connect EVM wallet" })).toBeVisible();
-  await page.goto("/#/pay/abc");
+  await page.goto("/app/#/pay/abc");
   await expect(page.getByRole("heading", { name: "Invoice unavailable" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Connect NEAR wallet" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Connect EVM wallet" })).toHaveCount(0);
@@ -67,7 +67,7 @@ test("private routes require sign-in; the pay page does not", async ({ page }) =
 
 test("signed-in user sees the app shell with account chip", async ({ page, isMobile }) => {
   await mockApi(page, () => ({ status: 200, json: { account: "alice.near", kind: "near" } }));
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator(".account-chip")).toContainText("alice.near");
   await expect(page.getByRole("button", { name: "Connect NEAR wallet" })).toHaveCount(0);
   const nav = page.getByRole("navigation", { name: "Main navigation" });
@@ -105,7 +105,7 @@ test("EVM sign-in with an injected wallet, then sign out", async ({ page }) => {
     },
     [ADDR, SIG],
   );
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await page.getByRole("button", { name: "Connect EVM wallet" }).click();
   await expect(page.locator(".account-chip")).toContainText("0xabcd…ef01");
   signedIn = true;
@@ -125,7 +125,7 @@ test("EVM sign-in with an injected wallet, then sign out", async ({ page }) => {
 
 test("EVM sign-in without an injected wallet shows a clear error", async ({ page }) => {
   await mockApi(page, () => ({ status: 401, json: { error: "Not signed in" } }));
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await page.getByRole("button", { name: "Connect EVM wallet" }).click();
   await expect(page.getByRole("status")).toContainText("No EVM wallet found");
 });

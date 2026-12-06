@@ -67,7 +67,7 @@ async function setup(page: Page, opts: { dest?: string; sym?: string; holdReload
 
 test("swap into a 24-decimal token: quote, rate, USD only where priced, sign, success", async ({ page }) => {
   const calls = await setup(page);
-  await page.goto("/#/swap");
+  await page.goto("/app/#/swap");
   await expect(page.getByRole("heading", { name: "Swap", exact: true })).toBeVisible();
   // The origin token is not offered as a destination.
   await expect(await openList(page, "sw-dest")).toHaveCount(2);
@@ -99,7 +99,7 @@ test("swap into a 24-decimal token: quote, rate, USD only where priced, sign, su
 
 test("a destination token without a price shows no USD for it", async ({ page }) => {
   await setup(page, { dest: NOPRICE, sym: "NOP" });
-  await page.goto("/#/swap");
+  await page.goto("/app/#/swap");
   await page.locator("#sw-amount").fill("1.5");
   await pickToken(page, "sw-dest", "nop", "NOP");
   await page.getByRole("button", { name: "Get quote" }).click();
@@ -111,7 +111,7 @@ test("a destination token without a price shows no USD for it", async ({ page })
 
 test("over-balance is caught before any quote", async ({ page }) => {
   const calls = await setup(page);
-  await page.goto("/#/swap");
+  await page.goto("/app/#/swap");
   await page.getByRole("button", { name: "Max" }).click();
   await expect(page.locator("#sw-amount")).toHaveValue("2.5");
   await page.locator("#sw-amount").fill("2.6");
@@ -123,7 +123,7 @@ test("over-balance is caught before any quote", async ({ page }) => {
 
 test("filtering keeps the chosen destination, and the field shows it again once the list closes", async ({ page }) => {
   const calls = await setup(page);
-  await page.goto("/#/swap");
+  await page.goto("/app/#/swap");
   await page.locator("#sw-amount").fill("1.5");
   await pickToken(page, "sw-dest", "wnear", "wNEAR");
   await page.locator("#sw-dest").fill("nop");
@@ -138,7 +138,7 @@ test("filtering keeps the chosen destination, and the field shows it again once 
 
 test("no destination chosen: no quote goes out", async ({ page }) => {
   const calls = await setup(page);
-  await page.goto("/#/swap");
+  await page.goto("/app/#/swap");
   await page.locator("#sw-amount").fill("1.5");
   await page.getByRole("button", { name: "Get quote" }).click();
   await expect(page.locator("#sw-error")).toHaveText("Choose the token to swap to.");
@@ -147,7 +147,7 @@ test("no destination chosen: no quote goes out", async ({ page }) => {
 
 test("New swap returns to the form at once, before balances reload", async ({ page }) => {
   await setup(page, { holdReload: true });
-  await page.goto("/#/swap");
+  await page.goto("/app/#/swap");
   await page.locator("#sw-amount").fill("1.5");
   await pickToken(page, "sw-dest", "wnear", "wNEAR");
   await page.getByRole("button", { name: "Get quote" }).click();

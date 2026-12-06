@@ -70,7 +70,7 @@ async function setupWithdraw(page: Page) {
 
 test("withdraw: connected EVM wallets fill the destination, review and confirmation still required", async ({ page }) => {
   const calls = await setupWithdraw(page);
-  await page.goto("/#/withdraw");
+  await page.goto("/app/#/withdraw");
   await expect(page.getByRole("heading", { name: "Withdraw" })).toBeVisible();
   // No destination chosen yet: nothing to offer.
   await expect(page.locator(".wallet-chip")).toHaveCount(0);
@@ -108,7 +108,7 @@ test("withdraw: connected EVM wallets fill the destination, review and confirmat
 
 test("withdraw: no wallet chips for a Solana destination", async ({ page }) => {
   await setupWithdraw(page);
-  await page.goto("/#/withdraw");
+  await page.goto("/app/#/withdraw");
   await pickToken(page, "wd-dest", "sol", "USDC, Solana");
   await expect(page.getByLabel("Destination address on Solana (sol)")).toBeVisible();
   await expect(page.locator(".wallet-chip")).toHaveCount(0);
@@ -118,7 +118,7 @@ test("withdraw: no wallet chips for a Solana destination", async ({ page }) => {
 
 test("withdraw: Connect another wallet asks the wallet, then lists the new account without filling", async ({ page }) => {
   await setupWithdraw(page);
-  await page.goto("/#/withdraw");
+  await page.goto("/app/#/withdraw");
   await pickToken(page, "wd-dest", "arb", "USDC, Arbitrum");
   await expect(page.locator(".wallet-chip")).toHaveCount(3);
   await page.getByRole("button", { name: "Connect another wallet" }).click();
@@ -158,7 +158,7 @@ async function setupPay(page: Page) {
 
 test("pay: connected EVM wallets fill the refund address; submitting is still the payer's click", async ({ page }) => {
   const seen = await setupPay(page);
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await expect(page.getByRole("heading", { name: "Pay 0.7 USDC" })).toBeVisible();
   await pickToken(page, "pay-token", "arb", "USDC, Arbitrum");
   const row = page.getByRole("group", { name: "Use a connected wallet" });
@@ -176,7 +176,7 @@ test("pay: connected EVM wallets fill the refund address; submitting is still th
 
 test("pay: no wallet chips for a Solana refund address", async ({ page }) => {
   await setupPay(page);
-  await page.goto("/#/pay/pub1");
+  await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", "sol", "USDC, Solana");
   await expect(page.getByLabel("Refund address on sol")).toBeVisible();
   await expect(page.locator(".wallet-chip")).toHaveCount(0);

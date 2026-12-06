@@ -79,7 +79,7 @@ const noForbiddenWords = async (page: Page) => {
 
 test("new bill from a FrenzyPay invoice link: read-only prefill, then save", async ({ page }) => {
   const calls = await setup(page);
-  await page.goto("/#/bills/new");
+  await page.goto("/app/#/bills/new");
   await expect(page.getByRole("tab", { name: "Paste FrenzyPay invoice link" })).toHaveAttribute("aria-selected", "true");
   await page.locator("#bill-link").fill("https://elsewhere.test/#/pay/nope");
   await page.getByRole("button", { name: "Import invoice" }).click();
@@ -100,7 +100,7 @@ test("new bill from a FrenzyPay invoice link: read-only prefill, then save", asy
 
 test("new manual bill: token, address with network hint, amount the vendor receives", async ({ page }) => {
   const calls = await setup(page);
-  await page.goto("/#/bills/new");
+  await page.goto("/app/#/bills/new");
   await page.getByRole("tab", { name: "Manual" }).click();
   await expect(page.getByRole("tab", { name: "Manual" })).toHaveAttribute("aria-selected", "true");
   await page.locator("#bill-vendor").fill("Hosting Ltd");
@@ -131,7 +131,7 @@ test("bills list: sections by status, due and overdue chips, escaped vendor", as
       bill({ id: "done", vendor: "Done Co", status: "paid" }),
     ],
   });
-  await page.goto("/#/bills");
+  await page.goto("/app/#/bills");
   await expect(page.locator("#bills-section-scheduled .invoice-record")).toHaveCount(2);
   await expect(page.locator("#bills-section-scheduled .invoice-record").first()).toContainText("Overdue");
   await expect(page.locator("#bills-section-scheduled .invoice-record").first()).toContainText("Vendor <b>Studio</b>");
@@ -144,7 +144,7 @@ test("bills list: sections by status, due and overdue chips, escaped vendor", as
 
 test("pay a bill from balance: review, confirm, sign, paid", async ({ page }) => {
   const calls = await setup(page);
-  await page.goto("/#/bills/b1");
+  await page.goto("/app/#/bills/b1");
   await page.getByRole("button", { name: "Pay from balance" }).click();
   await expect(page.locator("#bill-origin")).toHaveValue(USDC);
   await page.getByRole("button", { name: "Get quote" }).click();
@@ -165,7 +165,7 @@ test("pay a bill from balance: review, confirm, sign, paid", async ({ page }) =>
 
 test("a paid bill whose vendor invoice was already settled shows the extra payment", async ({ page }) => {
   await setup(page, { detail: () => bill({ status: "paid", extraPayment: true, vendorOutcome: "duplicate", transfer: transfer("SUCCESS") }) });
-  await page.goto("/#/bills/b1");
+  await page.goto("/app/#/bills/b1");
   await expect(page.locator("#bill-status h2")).toHaveText("Paid (extra payment reported)");
   await expect(page.locator(".heading .badge").first()).toContainText("Paid (extra payment reported)");
   await expect(page.getByRole("button", { name: "Pay from balance" })).toHaveCount(0);
@@ -178,7 +178,7 @@ test("an overdue scheduled bill shows the overdue chip and can be cancelled", as
     cancelled = true;
     return r.fulfill({ json: bill({ status: "cancelled" }) });
   });
-  await page.goto("/#/bills/b1");
+  await page.goto("/app/#/bills/b1");
   await expect(page.locator(".heading")).toContainText("Overdue");
   await page.getByRole("button", { name: "Cancel bill" }).click();
   await expect(page.locator("#bill-status h2")).toHaveText("Cancelled");
@@ -196,7 +196,7 @@ test("an unsigned quote can be resumed after leaving the page", async ({ page })
     calls.push({ path: "/api/transfers/submit", method: "POST", body: JSON.parse(r.request().postData()!) });
     return r.fulfill({ json: transfer("PROCESSING") });
   });
-  await page.goto("/#/bills/b1");
+  await page.goto("/app/#/bills/b1");
   await expect(page.locator("#bill-status h2")).toHaveText("Payment in progress");
   await page.getByRole("button", { name: "Review and sign" }).click();
   await expect(page.locator("#rv-send")).toHaveText("≈ 1.01 USDC");

@@ -153,7 +153,7 @@ async function navTo(page: Page, name: string, isMobile: boolean) {
 
 test("treasury loop: swap, bill from a FrenzyPay link, 2-line payroll, then Home shows all of it", async ({ page, isMobile }) => {
   const { s, calls } = await setup(page);
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator("#home-activity")).toBeVisible();
 
   // 1. Swap 1 USDC → wNEAR inside the Intents account.
@@ -224,7 +224,7 @@ test("treasury loop: swap, bill from a FrenzyPay link, 2-line payroll, then Home
 
 test("navigation: the desktop sidebar lists every section; on mobile, More opens Payroll, Withdraw and Sign out", async ({ page, isMobile }) => {
   await setup(page);
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   for (const name of ["Home", "Invoices", "Bills", "Swap"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
   const more = nav.getByRole("button", { name: "More" });

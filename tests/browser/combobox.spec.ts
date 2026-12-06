@@ -32,7 +32,7 @@ async function setup(page: Page) {
       });
     return r.fulfill({ status: 404, json: { error: "Not found" } });
   });
-  await page.goto("/#/swap");
+  await page.goto("/app/#/swap");
   await expect(page.getByRole("combobox", { name: "Swap to" })).toBeVisible();
   return calls;
 }

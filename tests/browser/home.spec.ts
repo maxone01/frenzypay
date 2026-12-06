@@ -20,7 +20,7 @@ async function mock(page: Page, balances: { status: number; json: unknown }) {
 
 test("home shows balances, reference usd, receivables and actions", async ({ page }) => {
   await mock(page, { status: 200, json: [{ tokenId: USDC, symbol: "USDC", blockchain: "near", decimals: 6, amount: "2500000", formatted: "2.5", usd: "2.50" }] });
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.getByText("Your funds are held in your own NEAR Intents account (alice.near), controlled by your wallet.")).toBeVisible();
   await expect(page.locator("#home-total")).toContainText("$2.50");
   await expect(page.locator("#home-total")).toContainText("reference price");
@@ -37,7 +37,7 @@ test("home shows balances, reference usd, receivables and actions", async ({ pag
 
 test("balance failure shows an error, not zeros, and keeps receivables", async ({ page }) => {
   await mock(page, { status: 502, json: { error: "Could not read NEAR Intents balance" } });
-  await page.goto("/#/");
+  await page.goto("/app/#/");
   await expect(page.locator("#home-balance-error")).toHaveText("Could not read NEAR Intents balance");
   await expect(page.locator("#home-total")).not.toContainText("$0");
   await expect(page.locator("#home-recv")).toContainText("3.5 USDC");

@@ -27,7 +27,7 @@ test("connect-src allows each pinned executor by exact path, the wallet backends
   assert.ok(!connect.some((s) => s.includes("*")));
   assert.deepEqual(
     connect.filter((s) => !NEAR_CONNECT_WALLETS.some((w) => w.executor === s)).sort(),
-    ["'self'", "https://api0.herewallet.app", "https://free.rpc.fastnear.com", "https://h4n.app", "https://mc.meteorwallet.app", "wss://mc.meteorwallet.app"],
+    ["'self'", "https://api0.herewallet.app", "https://free.rpc.fastnear.com", "https://h4n.app", "https://logout-bridge-service.intear.tech", "https://mc.meteorwallet.app", "wss://logout-bridge-service.intear.tech", "wss://mc.meteorwallet.app"],
   );
 });
 

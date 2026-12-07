@@ -16,6 +16,9 @@ const WALLET_CONNECT_SRC = [
   // Meteor: connect bridge (HTTP and WebSocket).
   "https://mc.meteorwallet.app",
   "wss://mc.meteorwallet.app",
+  // Intear: logout bridge (HTTP and WebSocket).
+  "https://logout-bridge-service.intear.tech",
+  "wss://logout-bridge-service.intear.tech",
   // RPC handed to the wallets as `providers.mainnet`.
   NEAR_CONNECT_RPC,
 ];

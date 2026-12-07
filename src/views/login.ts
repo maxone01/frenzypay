@@ -33,7 +33,7 @@ export function mountLogin(el: HTMLElement, onSignedIn: (s: Session) => void, no
   <div class="login-options">
     <div class="panel login-card">
       <h2><span class="near-badge sm">${NEAR_MARK}</span>NEAR account</h2>
-      <p class="fine">Meteor or HOT wallet. Your Intents account is your NEAR account id.</p>
+      <p class="fine">HOT, Meteor or Intear wallet. Your Intents account is your NEAR account id.</p>
       <button class="primary full" data-connect="near" aria-haspopup="dialog">Connect NEAR wallet</button>
     </div>
     <div class="panel login-card">

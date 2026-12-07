@@ -4,10 +4,12 @@
 // these executor URLs, so adding a wallet here also needs its origins added there (tests/server/csp.test.ts
 // checks the executors).
 //
-// Only HOT and Meteor are listed: both sign NEP-413 messages and send transactions on mainnet without a page
+// Only HOT, Meteor and Intear are listed: both sign NEP-413 messages and send transactions on mainnet without a page
 // redirect, which is what sign-in and intents.near key registration need.
 //
 // To update a wallet: read the new executor at its new commit, then replace the commit hash and `version`.
+
+const INTEAR_ICON_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='49.152' height='49.152' viewBox='0 0 36.864 36.864' fill='%230079fb'><path d='M18.487 32.306c-4.599.067-8.487-3.315-9.181-7.846-.278-1.81.068-3.077.628-4.791 1.403-4.291 3.971-8.695 6.427-12.51l.949-1.478c.309-.484.487-1.03 1.115-1.125.512.052.64.423.897.807 2.484 3.706 8.36 13.272 8.334 17.704-.029 5.044-4.068 9.27-9.169 9.238zm-.063-25.712c-2.557 3.771-4.933 7.827-6.631 12.055-.838 2.086-1.485 3.738-1.052 5.983.693 3.599 3.997 6.409 7.684 6.303 4.346.06 7.767-3.49 7.827-7.766.042-2.97-3.226-9.081-4.764-11.757-.373-.65-2.709-4.575-3.064-4.818zM13.18 24.15c-.768.067-.771-.701-.769-1.27.004-1.585.41-2.564.69-3.114.179-.512.807-1.39 1.38-1.807.334-.208.836-.51 1.137-.21.362.547.163.6-.06.906a6.14 6.14 0 0 0-1.754 4.195c-.003.577.098 1.181-.625 1.299zm7.543 5.012c-.598-.034-.626-.334-.735-.811.143-.444.303-.695.753-.698 1.166-.664 2.362-1.655 2.564-3.328.194-.569.104-1.219.864-1.332.852 0 .743 1.326.622 1.885-.923 2.883-2.483 3.648-4.068 4.284z'/></svg>";
 
 const METEOR_ICON_SVG =
   `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400.04 400.04"><defs>` +
@@ -106,6 +108,31 @@ export const NEAR_CONNECT_WALLETS: PinnedWalletManifest[] = [
       storage: true,
       allowsOpen: ["https://chromewebstore.google.com", "https://wallet.meteorwallet.app", "https://meteorwallet.app", "meteorwallet://"],
       external: ["meteorCom", "meteorComV2"],
+    },
+  },
+  {
+    id: "intear-wallet",
+    name: "Intear Wallet",
+    icon: `data:image/svg+xml,${encodeURIComponent(INTEAR_ICON_SVG)}`,
+    description: "A fast and secure wallet for everyday interactions with dapps",
+    website: "https://intea.rs/",
+    version: "1.0.0",
+    // Self-hosted by Intear, so it cannot be pinned to a commit like the others (the file is 14 KB; sha256 at review
+    // time: 6decc283352af197feff4988628899d19e05f4168a4277fe699bd8a0d6178e34). It only opens wallet.intear.tech in a popup.
+    executor: "https://wallet.intear.tech/near-selector.js",
+    type: "sandbox",
+    platform: { web: "https://wallet.intear.tech" },
+    features: {
+      signMessage: true,
+      signInWithoutAddKey: true,
+      signAndSendTransaction: true,
+      signAndSendTransactions: true,
+      signInAndSignMessage: true,
+      mainnet: true,
+    },
+    permissions: {
+      storage: true,
+      allowsOpen: ["https://wallet.intear.tech", "intear://", "https://logout-bridge-service.intear.tech"],
     },
   },
 ];

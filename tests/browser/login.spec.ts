@@ -39,11 +39,10 @@ test("Connect NEAR wallet opens near-connect's modal with the pinned wallets, ke
   await page.getByRole("button", { name: "Connect NEAR wallet" }).click();
   const dialog = page.getByRole("dialog", { name: "Choose a NEAR wallet" });
   await expect(dialog).toBeVisible();
-  // Exactly the three wallets from shared/near-connect-manifest.ts, as focusable buttons.
+  // Exactly the two wallets from shared/near-connect-manifest.ts, as focusable buttons.
   await expect(dialog.getByRole("button", { name: "HOT Wallet" })).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Meteor Wallet" })).toBeVisible();
-  await expect(dialog.getByRole("button", { name: "Intear Wallet" })).toBeVisible();
-  await expect(dialog.locator(".connect-item")).toHaveCount(3);
+  await expect(dialog.locator(".connect-item")).toHaveCount(2);
   await expect(dialog.getByRole("button", { name: "HOT Wallet" })).toBeFocused();
   // The settings screen (paste any wallet manifest) is not offered.
   await expect(dialog.locator(".settings-button")).toBeHidden();

@@ -240,7 +240,7 @@ test("connector options pin the inline manifest and mainnet", () => {
   const o = near.connectorOptions();
   assert.equal(o.network, "mainnet");
   assert.equal(typeof o.manifest, "object");
-  assert.deepEqual((o.manifest as { wallets: { id: string }[] }).wallets.map((w) => w.id), ["hot-wallet", "meteor-wallet", "intear-wallet"]);
+  assert.deepEqual((o.manifest as { wallets: { id: string }[] }).wallets.map((w) => w.id), ["hot-wallet", "meteor-wallet"]);
   assert.equal(o.footerBranding, null);
   assert.equal(o.autoConnect, false);
   assert.deepEqual(o.features, { signMessage: true, signAndSendTransaction: true });
@@ -250,8 +250,7 @@ test("every wallet executor is pinned to a commit over https and can sign and se
   for (const w of NEAR_CONNECT_WALLETS) {
     const u = new URL(w.executor);
     assert.equal(u.protocol, "https:", w.id);
-    // Intear hosts its own executor on its own origin; every other one must be pinned to a commit.
-    if (w.id !== "intear-wallet") assert.match(u.pathname, /\/[0-9a-f]{40}\//, `${w.id} executor must point at a commit, not a branch`);
+    assert.match(u.pathname, /\/[0-9a-f]{40}\//, `${w.id} executor must point at a commit, not a branch`);
     assert.equal(w.type, "sandbox");
     assert.equal(w.features.signMessage, true);
     assert.equal(w.features.signAndSendTransaction, true);

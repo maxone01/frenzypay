@@ -1546,8 +1546,8 @@ main > .panel > .eyebrow:first-child {
 }
 .login-hero .eyebrow .ni-logo,
 .powered .ni-logo {
-  height: 12px;
-  margin-left: 6px;
+  height: 1em;
+  margin-left: 4px;
   vertical-align: middle;
 }
 .powered-inline {

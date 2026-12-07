@@ -126,3 +126,10 @@ test("one bad line rejects nothing else silently: errors and good rows are both 
   assert.equal(r.rows.length, 1);
   assert.equal(r.errors.length, 1);
 });
+
+test("a semicolon or short header gets a specific hint", () => {
+  const semi = parsePayrollCsv("name;chain;token;address;amount\nAna;eth;USDC;x;1", TOKENS).errors[0].message;
+  assert.match(semi, /semicolons/);
+  const few = parsePayrollCsv("name,address,amount\nAna,x,1", TOKENS).errors[0].message;
+  assert.match(few, /has 3 columns, it needs 5/);
+});

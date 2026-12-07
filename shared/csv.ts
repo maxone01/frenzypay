@@ -31,6 +31,17 @@ export const INTENTS_CHAIN = "near-intents";
 const HEADER = ["name", "chain", "token", "address", "amount"];
 const HEADER_ERROR = "The first line must be: name,chain,token,address,amount";
 
+/** The header error, with a hint when the likely cause is the separator or the column count. */
+function headerHint(fields: string[]): string {
+  const raw = fields.join(",");
+  if (fields.length === 1 && /[;\t|]/.test(raw)) {
+    const sep = raw.includes(";") ? "semicolons (;)" : raw.includes("\t") ? "tabs" : "pipes (|)";
+    return `${HEADER_ERROR}. This file separates columns with ${sep}; save it as CSV with commas. Spreadsheets in some regions use semicolons.`;
+  }
+  if (fields.length !== HEADER.length) return `${HEADER_ERROR}. This file has ${fields.length} column${fields.length === 1 ? "" : "s"}, it needs ${HEADER.length}.`;
+  return HEADER_ERROR;
+}
+
 /** Why `name` cannot be a payee name, or null. Spreadsheet formula prefixes are refused (CSV injection). */
 export function payeeNameError(name: string): string | null {
   const n = name.trim();
@@ -141,7 +152,7 @@ export function parsePayrollCsv(text: string, tokens: CsvToken[]): { rows: Payro
   if ("error" in parsed) return { rows: [], errors: [parsed.error] };
   const [head, ...data] = parsed.recs;
   if (!head || head.fields.length !== HEADER.length || head.fields.some((f, i) => f.trim().toLowerCase() !== HEADER[i]))
-    return { rows: [], errors: [{ line: head?.line ?? 1, message: HEADER_ERROR }] };
+    return { rows: [], errors: [{ line: head?.line ?? 1, message: headerHint(head?.fields ?? []) }] };
   if (!data.length) return { rows: [], errors: [{ line: head.line, message: "The file has no payout lines." }] };
   if (data.length > MAX_PAYROLL_LINES)
     return { rows: [], errors: [{ line: data[MAX_PAYROLL_LINES].line, message: `A payout can have at most ${MAX_PAYROLL_LINES} lines.` }] };

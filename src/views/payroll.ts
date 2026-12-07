@@ -96,7 +96,7 @@ ${chainWrites ? publicNoticeHtml("batch-chain-notice") : ""}<p class="error" id=
 
   function csvHtml(): string {
     return `<label>CSV file<input type="file" id="csv-file" accept=".csv,text/csv"></label>
-<p class="fine">Columns: <code>${TEMPLATE}</code>. Use <code>${INTENTS_CHAIN}</code> as the chain to pay a NEAR Intents account. Up to ${MAX_PAYROLL_LINES} lines and 64 KB. Amounts are what each person receives.</p>
+<p class="fine">Columns: <code>${TEMPLATE}</code>. Use <code>${INTENTS_CHAIN}</code> as the chain to pay a NEAR Intents account. Up to ${MAX_PAYROLL_LINES} lines and 64 KB. Amounts are what each person receives. <a href="/payroll-template.csv" download="payroll-template.csv">Download a template</a>, replace the example rows with your own, and save it as CSV (comma separated).</p>
 ${csvName ? `<p class="muted" id="csv-name">${esc(csvName)}</p>` : ""}${previewHtml()}`;
   }
 

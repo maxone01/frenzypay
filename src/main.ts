@@ -138,10 +138,26 @@ function wireMore(): void {
   };
 }
 
+/** Opens the browser's print dialog for the current page; "Save as PDF" there makes the file. */
+function exportPdf(title: string, account: string): void {
+  const prev = document.title;
+  const date = new Date().toISOString().slice(0, 10);
+  app.dataset.printMeta = `${title} · ${account} · ${date}`;
+  document.title = `FrenzyPay ${title} ${date}`;
+  const done = (): void => {
+    document.title = prev;
+    delete app.dataset.printMeta;
+    window.removeEventListener("afterprint", done);
+  };
+  window.addEventListener("afterprint", done);
+  window.print();
+}
+
 function shell(route: Route, s: Session): HTMLElement {
   app.className = "";
-  app.innerHTML = `<aside>${brand}<span class="workspace">Your business</span><nav aria-label="Main navigation">${navHtml(route)}</nav><div class="sidebottom"><div class="network">Powered by <img class=\"ni-logo dark\" src=\"/img/near-intents.png\" alt=\"NEAR Intents\" /></div><p>FrenzyPay · v0.1</p></div></aside><div class="page"><header><span class="crumb">Workspace <span>/</span> ${esc(route.title)}</span><div class="header-right"><span class="account-chip" title="${esc(s.account)}"><span class="kind">${s.kind === "near" ? "NEAR" : "EVM"}</span><span class="account-id">${esc(shortAccount(s.account))}</span></span><button class="textbutton" id="sign-out">Sign out</button></div></header><main id="content"></main>${footer}</div>`;
+  app.innerHTML = `<aside>${brand}<span class="workspace">Your business</span><nav aria-label="Main navigation">${navHtml(route)}</nav><div class="sidebottom"><div class="network">Powered by <img class=\"ni-logo dark\" src=\"/img/near-intents.png\" alt=\"NEAR Intents\" /></div><p>FrenzyPay · v0.1</p></div></aside><div class="page"><header><span class="crumb">Workspace <span>/</span> ${esc(route.title)}</span><div class="header-right"><span class="account-chip" title="${esc(s.account)}"><span class="kind">${s.kind === "near" ? "NEAR" : "EVM"}</span><span class="account-id">${esc(shortAccount(s.account))}</span></span><button class="textbutton" id="export-pdf" type="button">Export PDF</button><button class="textbutton" id="sign-out">Sign out</button></div></header><main id="content"></main>${footer}</div>`;
   app.querySelector<HTMLButtonElement>("#sign-out")!.onclick = signOut;
+  app.querySelector<HTMLButtonElement>("#export-pdf")!.onclick = () => exportPdf(route.title, s.account);
   wireMore();
   return app.querySelector<HTMLElement>("#content")!;
 }

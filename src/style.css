@@ -1994,3 +1994,16 @@ main > * {
   .login-hero { grid-template-columns: minmax(0, 1fr); padding: 32px 20px; gap: 28px; }
   .inv-mock { min-width: 0; }
 }
+
+/* Export PDF: the page is printed without the app chrome. */
+@media print {
+  @page { margin: 16mm; }
+  body, #app { background: #fff !important; }
+  aside, header, footer, .more-menu, nav, button, .tabs, .toast, .textbutton, a.primary, a.button, .primary, select, input[type="file"], .filters { display: none !important; }
+  #app::before { content: "FrenzyPay - " attr(data-print-meta); display: block; font: 600 12px Inter, sans-serif; color: #102a4f; border-bottom: 2px solid #00d387; padding-bottom: 6px; margin-bottom: 14px; }
+  .page, main, #app { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; width: auto !important; height: auto !important; overflow: visible !important; }
+  main > * { max-width: none !important; }
+  .panel, table, tr { break-inside: avoid; box-shadow: none !important; }
+  .table-scroll { overflow: visible !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+}

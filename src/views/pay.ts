@@ -64,15 +64,16 @@ export function payErrorText(e: unknown): string {
   return "The wallet did not confirm the payment. Check your wallet's activity before trying again, or copy the address and amount below.";
 }
 
-/** Review sentence shown above the button: exactly what the wallet will be asked to send. */
+/** Review block shown above the button: exactly what the wallet will be asked to send, one labelled row per fact. */
 export function reviewHtml(plan: PayPlan, a: { amountInFormatted: string; symbol: string; blockchain: string }): string {
+  const row = (k: string, v: string) => `<div class="review-row"><dt>${k}</dt><dd>${v}</dd></div>`;
   const amount = `<strong>${esc(a.amountInFormatted)} ${esc(a.symbol)}</strong>`;
   if (plan.kind === "evm") {
-    const via = plan.asset === "erc20" ? ` (token contract <code>${esc(plan.token!)}</code>)` : "";
-    return `Your wallet will ask you to send exactly ${amount}${via} on <strong>${esc(EVM_CHAINS[plan.chain].name)}</strong> (chain ${plan.chainId}) to <code>${esc(plan.depositAddress)}</code>. Nothing is sent until you approve it there.`;
+    const token = plan.asset === "erc20" ? row("Token contract", `<code>${esc(plan.token!)}</code>`) : "";
+    return `<p class="review-lead">Your wallet will ask you to send exactly:</p><dl class="review-list">${row("Amount", amount)}${row("Network", `${esc(EVM_CHAINS[plan.chain].name)} (chain ${plan.chainId})`)}${token}${row("To", `<code>${esc(plan.depositAddress)}</code>`)}</dl><p class="fine">Nothing is sent until you approve it in your wallet.</p>`;
   }
-  const wrap = plan.wrapNative ? ` Your wallet wraps that much native NEAR into wNEAR and sends it in the same transaction.` : "";
-  return `Your NEAR wallet will ask you to send exactly ${amount} (token <code>${esc(plan.contract)}</code>) on <strong>NEAR</strong> to <code>${esc(plan.depositAddress)}</code>.${wrap} Up to ${plan.wrapNative ? "0.0025" : "0.00125"} NEAR is attached for token storage and refunded when not needed. Nothing is sent until you approve it there.`;
+  const wrap = plan.wrapNative ? `<p class="fine">Your wallet wraps that much native NEAR into wNEAR and sends it in the same transaction.</p>` : "";
+  return `<p class="review-lead">Your NEAR wallet will ask you to send exactly:</p><dl class="review-list">${row("Amount", amount)}${row("Network", "NEAR")}${row("Token", `<code>${esc(plan.contract)}</code>`)}${row("To", `<code>${esc(plan.depositAddress)}</code>`)}</dl>${wrap}<p class="fine">Up to ${plan.wrapNative ? "0.0025" : "0.00125"} NEAR is attached for token storage and refunded when not needed. Nothing is sent until you approve it in your wallet.</p>`;
 }
 
 function countdown(deadline: string, now = Date.now()): string {
@@ -173,7 +174,7 @@ export function mountPay(el: HTMLElement, params: Record<string, string>): () =>
       ? `<button class="primary" type="button" id="pay-wallet" ${walletBusy ? "disabled" : ""}>${plan.kind === "near" ? "Pay with NEAR wallet" : "Pay with wallet"}</button>`
       : `<p class="fine">No browser wallet found on this device.</p>`;
     const mobile = plan.kind === "evm" ? `<p class="fine pay-wallet-alt"><a href="${esc(eip681(plan))}" id="pay-eip681">Open in a mobile wallet</a> (EIP-681 link; check the amount and network before you approve).</p>` : "";
-    return `<div class="pay-wallet"><p id="pay-wallet-review">${reviewHtml(plan, a)}</p>${button}${mobile}<p class="fine pay-wallet-status" id="pay-wallet-status" role="status">${walletBusy ? "Confirm the payment in your wallet…" : ""}</p><p class="error pay-wallet-error" id="pay-wallet-error" role="alert">${esc(walletError)}</p></div>`;
+    return `<div class="pay-wallet"><div id="pay-wallet-review">${reviewHtml(plan, a)}</div>${button}${mobile}<p class="fine pay-wallet-status" id="pay-wallet-status" role="status">${walletBusy ? "Confirm the payment in your wallet…" : ""}</p><p class="error pay-wallet-error" id="pay-wallet-error" role="alert">${esc(walletError)}</p></div>`;
   }
 
   const tokenBox = (): ComboOptions => ({
@@ -190,29 +191,30 @@ export function mountPay(el: HTMLElement, params: Record<string, string>): () =>
 
   function form(expired: boolean): string {
     const t = tokenOf(chosen);
-    return `<section class="panel"><div class="section-title"><h2>Pay with</h2></div>${expired ? `<p class="error" role="alert">Your previous payment instructions expired. Do not send funds to the old address. Get new instructions below.</p>` : notice ? `<p class="error" role="alert">${esc(notice)}</p>` : ""}<form id="pay-form" novalidate>
+    return `<section class="panel"><div class="section-title"><h2>Pay with</h2></div>${expired ? `<p class="error" role="alert">Your previous payment address expired. Do not send funds to the old address. Show a new payment address below.</p>` : notice ? `<p class="error" role="alert">${esc(notice)}</p>` : ""}<form id="pay-form" novalidate>
 ${comboboxHtml(tokenBox())}
 <label>${t ? `Refund address on ${esc(t.blockchain)}` : "Refund address"}<input id="pay-refund" autocomplete="off" spellcheck="false" value="${esc(refund)}" ${t ? "" : "disabled"}></label>
 ${t ? walletPickHtml({ inputId: "pay-refund", chain: t.blockchain }) : ""}
 <p class="fine">If the payment cannot complete, your funds are returned to this address on the chain you pay from. Double-check it.</p>
 <p class="error" id="pay-error" role="alert">${esc(error)}</p>
-<button class="primary" type="submit" ${busy ? "disabled" : ""}>Get payment instructions</button></form></section>`;
+<button class="primary" type="submit" ${busy ? "disabled" : ""}>Show payment address</button></form></section>`;
   }
 
   function instructions(a: Attempt): string {
     const done = a.status !== "PENDING_DEPOSIT";
     return `<section class="panel pay-instructions"><div class="section-title"><h2>Send payment</h2></div>
-${a.amountInFormatted ? `<p class="invoice-total"><span>Send exactly</span><strong id="pay-amount">${esc(a.amountInFormatted)} ${esc(a.symbol)}</strong></p>
+${a.amountInFormatted ? `<p class="invoice-total"><span>Send exactly</span><strong id="pay-amount" class="copyable" role="button" tabindex="0" title="Click to copy" data-copy="${esc(a.amountInFormatted)}">${esc(a.amountInFormatted)} ${esc(a.symbol)}</strong></p>
 <p class="muted">on ${esc(a.blockchain)} <button class="textbutton" type="button" data-copy="${esc(a.amountInFormatted)}">Copy amount</button></p>
 ${inv ? routeHtml([{ symbol: a.symbol, where: chainName(a.blockchain) }, { symbol: inv.symbol, where: "NEAR Intents" }]) : ""}
 ${a.depositAddress ? walletBlock(a) : ""}` : `<p class="error" role="alert">The amount for these instructions is unavailable right now. Do not send funds until it is shown. Reload to try again.</p>`}
 ${a.status === "INCOMPLETE_DEPOSIT" ? `<p class="error" role="alert">The deposit received is less than required. Send the remaining amount before the deadline, or it will be refunded.</p>` : ""}
-<div class="pay-field"><span class="eyebrow">Deposit address</span><code id="pay-address">${esc(a.depositAddress)}</code><button class="textbutton" type="button" data-copy="${esc(a.depositAddress)}">Copy address</button></div>
-${a.depositMemo ? `<div class="pay-field"><span class="eyebrow">Memo (required)</span><code id="pay-memo">${esc(a.depositMemo)}</code><button class="textbutton" type="button" data-copy="${esc(a.depositMemo)}">Copy memo</button></div>` : ""}
+<div class="pay-field"><span class="eyebrow">Deposit address</span><code id="pay-address" class="copyable" role="button" tabindex="0" title="Click to copy" data-copy="${esc(a.depositAddress)}">${esc(a.depositAddress)}</code><button class="textbutton" type="button" data-copy="${esc(a.depositAddress)}">Copy address</button></div>
+${a.depositMemo ? `<div class="pay-field"><span class="eyebrow">Memo (required)</span><code id="pay-memo" class="copyable" role="button" tabindex="0" title="Click to copy" data-copy="${esc(a.depositMemo)}">${esc(a.depositMemo)}</code><button class="textbutton" type="button" data-copy="${esc(a.depositMemo)}">Copy memo</button></div>` : ""}
 <p class="fine">Send exactly this amount from the selected chain. Unused amount is refunded to your refund address.</p>
 ${done ? `<p class="muted" role="status">Status: ${esc(a.status.replaceAll("_", " ").toLowerCase())}</p>` : `<p class="muted" role="status">Expires in <strong id="pay-countdown">${esc(countdown(a.deadline))}</strong></p>`}
 <details><summary>I've sent it</summary><form id="tx-form" novalidate><label>Transaction hash<input id="tx-hash" autocomplete="off" spellcheck="false"></label><p class="error" id="tx-error" role="alert"></p><p class="fine" id="tx-ok" role="status"></p><button class="textbutton" type="submit">Submit transaction hash</button></form></details>
-<button class="textbutton" type="button" id="pay-restart">Start over</button></section>`;
+<p class="fine">Already sent? Keep this page open. We'll detect your payment automatically.</p>
+<button class="textbutton" type="button" id="pay-restart">Choose a different token</button></section>`;
   }
 
   function wire() {
@@ -245,15 +247,27 @@ ${done ? `<p class="muted" role="status">Status: ${esc(a.status.replaceAll("_", 
         schedule();
       }
     });
-    el.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => {
-      b.onclick = async () => {
+    el.querySelectorAll<HTMLElement>("[data-copy]").forEach((b) => {
+      const isBtn = b.tagName === "BUTTON";
+      const label = b.textContent;
+      const flash = (msg: string, cls: string) => {
+        if (isBtn) b.textContent = msg;
+        else b.classList.add(cls);
+        setTimeout(() => {
+          if (isBtn) b.textContent = label;
+          else b.classList.remove(cls);
+        }, 1800);
+      };
+      const copy = async () => {
         try {
           await navigator.clipboard.writeText(b.dataset.copy!);
-          b.textContent = "Copied";
+          flash("Copied", "copied");
         } catch {
-          b.textContent = "Copy failed. Select the text instead.";
+          flash("Copy failed. Select the text instead.", "copy-failed");
         }
       };
+      b.onclick = () => void copy();
+      if (!isBtn) b.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); void copy(); } };
     });
     q<HTMLButtonElement>("#pay-wallet")?.addEventListener("click", () => void payFromWallet());
     q("#pay-restart")?.addEventListener("click", () => {

@@ -100,7 +100,7 @@ async function getInstructions(page: Page, query: string, option: string) {
   await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", query, option);
   await page.getByLabel(/^Refund address on /).fill(REFUND);
-  await page.getByRole("button", { name: "Get payment instructions" }).click();
+  await page.getByRole("button", { name: "Show payment address" }).click();
   await expect(page.locator("#pay-address")).toHaveText(QUOTES[query === "eth" ? ETH_ARB : query === "sol" ? "nep141:sol.omft.near" : USDC_ARB].depositAddress);
 }
 
@@ -109,7 +109,8 @@ test("native ETH on Arbitrum: review, one click, exact value to the deposit addr
   await installWallet(page, { chainId: "0xa4b1" });
   await getInstructions(page, "eth", "ETH, Arbitrum");
   const review = page.locator("#pay-wallet-review");
-  await expect(review).toContainText("send exactly 0.0003 ETH on Arbitrum One (chain 42161)");
+  await expect(review).toContainText("0.0003 ETH");
+  await expect(review).toContainText("Arbitrum One (chain 42161)");
   await expect(review).toContainText(DEPOSIT);
   // Nothing is asked of the wallet before the click (eth_accounts for the refund chips never opens a popup).
   expect((await walletCalls(page)).filter((c) => c.method !== "eth_accounts")).toEqual([]);
@@ -134,7 +135,7 @@ test("ERC-20 USDC: switches the wallet from Ethereum to Arbitrum, then transfer(
   const seen = await mockApi(page);
   await installWallet(page, { chainId: "0x1" });
   await getInstructions(page, "usdc", "USDC, Arbitrum");
-  await expect(page.locator("#pay-wallet-review")).toContainText(`token contract ${USDC_ARB_CONTRACT}`);
+  await expect(page.locator("#pay-wallet-review")).toContainText(USDC_ARB_CONTRACT);
   await page.getByRole("button", { name: "Pay with wallet" }).click();
   await expect(page.getByRole("heading", { name: "Processing" })).toBeVisible();
   const calls = await walletCalls(page);
@@ -198,7 +199,7 @@ test("chains without wallet support here keep the manual flow and say so", async
   await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", "sol", "SOL, Solana");
   await page.getByLabel("Refund address on sol").fill("4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T");
-  await page.getByRole("button", { name: "Get payment instructions" }).click();
+  await page.getByRole("button", { name: "Show payment address" }).click();
   await expect(page.locator("#pay-address")).toBeVisible();
   await expect(page.getByText("Paying from a connected wallet is not available for this token on Solana (sol) yet.")).toBeVisible();
   await expect(page.getByRole("button", { name: /Pay with/ })).toHaveCount(0);

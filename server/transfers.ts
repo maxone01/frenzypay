@@ -631,6 +631,21 @@ export function parseKind(v: unknown): TransferKind | undefined {
 }
 
 /** History: everything that was ever submitted (unsigned quotes moved no funds and are hidden), optionally of one kind. */
+/**
+ * Ask 1Click about this owner's open (non-terminal, relayed, not throttled) transfers so a list shows their
+ * real status. At most `max` rows per call, least recently checked first; upstream errors are ignored here.
+ */
+export async function refreshOpenTransfers(
+  deps: { db: Db; oneclick: Pick<OneClick, "status">; now: Date }, user: User, max = 8,
+): Promise<void> {
+  const { results } = await deps.db
+    .prepare(`SELECT * FROM withdrawals WHERE owner = ? AND status NOT IN ('SUCCESS','REFUNDED','FAILED') AND (status != 'AWAITING_SIGNATURE' OR upstream IS NOT NULL) ORDER BY updated_at ASC LIMIT ?`)
+    .bind(user.account, max * 2)
+    .all<Raw>();
+  const due = results.map((r) => ({ ...r })).filter((r) => stale(r, deps.now)).slice(0, max);
+  await Promise.all(due.map((r) => refreshRow(deps, user, r).catch(() => undefined)));
+}
+
 export async function listTransfers(deps: Pick<TransferDeps, "db" | "now">, user: User, kind?: TransferKind, limit = 50): Promise<TransferView[]> {
   const k = parseKind(kind);
   const { results } = await deps.db

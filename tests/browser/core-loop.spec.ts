@@ -112,7 +112,7 @@ test("core loop: sign in, invoice, payer pays, balance, withdraw", async ({ page
     await expect(payer.getByRole("heading", { name: "Pay 0.7 USDC" })).toBeVisible();
     await pickToken(payer, "pay-token", "arb", "USDC, Arbitrum");
     await payer.getByLabel("Refund address on arb").fill(REFUND);
-    await payer.getByRole("button", { name: "Get payment instructions" }).click();
+    await payer.getByRole("button", { name: "Show payment address" }).click();
     await expect(payer.locator("#pay-address")).toHaveText(DEP_IN);
     await expect(payer.locator("#pay-amount")).toHaveText("0.71018 USDC");
     await noOverflow(payer);

@@ -169,7 +169,7 @@ test("pay: connected EVM wallets fill the refund address; submitting is still th
   await expect(page.getByLabel("Refund address on arb")).toHaveValue(getAddress(W2));
   await expect(page.locator("#pay-refund")).toBeEditable();
   expect(seen.quote).toBeUndefined();
-  await page.getByRole("button", { name: "Get payment instructions" }).click();
+  await page.getByRole("button", { name: "Show payment address" }).click();
   await expect(page.locator("#pay-address")).toHaveText("0xDEPOSIT");
   expect(seen.quote).toEqual({ originAsset: ARB, refundTo: getAddress(W2) });
 });

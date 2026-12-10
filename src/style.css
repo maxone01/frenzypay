@@ -1069,14 +1069,55 @@ a.invoice-record:hover {
   border: 1px solid var(--card-line);
   border-radius: var(--r-control);
 }
-.pay-wallet p {
-  margin: 0 0 12px;
+.pay-wallet {
+  padding: 12px 14px;
+}
+.pay-wallet p,
+.pay-wallet .review-list {
+  margin: 0 0 8px;
+}
+.pay-wallet .fine {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.review-lead {
+  font-weight: 600;
+  margin-bottom: 6px !important;
+}
+.review-list {
+  display: grid;
+  gap: 4px;
+}
+.review-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+.review-row dt {
+  color: var(--muted, #5b6b82);
+  font-size: 12.5px;
+}
+.review-row dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.review-row code {
+  display: inline;
+  background: none;
+  padding: 0;
+  font-size: 13px;
 }
 .pay-wallet .primary {
   width: 100%;
+  margin-top: 4px;
 }
 .pay-wallet-alt {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
 }
 .pay-wallet-status:empty,
 .pay-wallet-error:empty {
@@ -2007,3 +2048,9 @@ main > * {
   .table-scroll { overflow: visible !important; }
   a { color: inherit !important; text-decoration: none !important; }
 }
+
+.copyable { cursor: pointer; }
+.copyable:hover { text-decoration: underline dotted; }
+.copyable:focus-visible { outline: 2px solid #00C1DE; outline-offset: 2px; }
+.copyable.copied::after { content: " Copied"; color: #00A56B; font-size: .8em; font-weight: 600; }
+.copyable.copy-failed::after { content: " Select and copy manually"; color: #b42318; font-size: .8em; }

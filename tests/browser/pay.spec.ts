@@ -72,7 +72,7 @@ test("payer picks a token and gets exact instructions without signing in", async
   await page.getByRole("option", { name: "USDC, Arbitrum" }).click();
   await expect(page.getByLabel("Refund address on arb")).toBeVisible();
   await page.getByLabel("Refund address on arb").fill(REFUND);
-  await page.getByRole("button", { name: "Get payment instructions" }).click();
+  await page.getByRole("button", { name: "Show payment address" }).click();
   await expect(page.locator("#pay-amount")).toHaveText("0.71018 USDC");
   await expect(page.locator("#pay-address")).toHaveText("0xDEPOSIT");
   await expect(page.locator("#pay-memo")).toHaveText("memo-7");
@@ -93,11 +93,11 @@ test("an expired quote hides the deposit address and offers a new one", async ({
   await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", "arb", "USDC, Arbitrum");
   await page.getByLabel("Refund address on arb").fill(REFUND);
-  await page.getByRole("button", { name: "Get payment instructions" }).click();
+  await page.getByRole("button", { name: "Show payment address" }).click();
   await expect(page.locator("#pay-address")).toBeVisible();
   await expect(page.getByText("expired", { exact: false })).toBeVisible({ timeout: 6000 });
   await expect(page.locator("#pay-address")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Get payment instructions" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show payment address" })).toBeVisible();
 });
 
 test("a bad refund address surfaces the server error", async ({ page }) => {
@@ -106,7 +106,7 @@ test("a bad refund address surfaces the server error", async ({ page }) => {
   await page.goto("/app/#/pay/pub1");
   await pickToken(page, "pay-token", "arb", "USDC, Arbitrum");
   await page.getByLabel("Refund address on arb").fill("alice.near");
-  await page.getByRole("button", { name: "Get payment instructions" }).click();
+  await page.getByRole("button", { name: "Show payment address" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "valid arb refund address" })).toBeVisible();
 });
 

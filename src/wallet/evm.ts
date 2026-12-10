@@ -6,9 +6,29 @@ export type Eip1193Provider = { request(args: { method: string; params?: unknown
 
 let current: string | null = null;
 
+// EIP-6963: wallets announce themselves, so they are found even when they do not set `window.ethereum`
+// (Brave Wallet on mobile with "default wallet" off, or several wallets installed at once).
+type Announced = { info?: { name?: string; rdns?: string }; provider?: Eip1193Provider };
+const announced: Announced[] = [];
+if (typeof window !== "undefined") {
+  window.addEventListener("eip6963:announceProvider", (e) => {
+    const d = (e as CustomEvent<Announced>).detail;
+    if (d?.provider && typeof d.provider.request === "function" && !announced.some((a) => a.provider === d.provider)) announced.push(d);
+  });
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+}
+
+function findProvider(): Eip1193Provider | undefined {
+  const w = window as unknown as { ethereum?: Eip1193Provider & { providers?: Eip1193Provider[] } };
+  if (w.ethereum && typeof w.ethereum.request === "function") return w.ethereum;
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+  const pick = announced.find((a) => /brave|metamask/i.test(`${a.info?.rdns ?? ""} ${a.info?.name ?? ""}`)) ?? announced[0];
+  return pick?.provider;
+}
+
 function provider(): Eip1193Provider {
-  const p = (window as unknown as { ethereum?: Eip1193Provider }).ethereum;
-  if (!p || typeof p.request !== "function") throw new Error("No EVM wallet found. Install or enable a browser wallet such as MetaMask.");
+  const p = findProvider();
+  if (!p) throw new Error("No EVM wallet found. In Brave, open Settings > Web3 and set the default wallet to Brave Wallet, then reload. Otherwise install a wallet such as MetaMask.");
   return p;
 }
 
@@ -48,8 +68,7 @@ export async function signErc191(message: string): Promise<string> {
 }
 
 export function hasEvmProvider(): boolean {
-  const p = (window as unknown as { ethereum?: Eip1193Provider }).ethereum;
-  return !!p && typeof p.request === "function";
+  return !!findProvider();
 }
 
 const addressList = (v: unknown): string[] => (Array.isArray(v) ? v.filter((a): a is string => typeof a === "string" && /^0x[0-9a-fA-F]{40}$/.test(a)) : []);

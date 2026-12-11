@@ -27,7 +27,8 @@ test("SUBMISSION.md: tracks, deadline and no invented links", () => {
   for (const s of ["08 Real-World Money", "14 Nov 2026 23:59 UTC"]) assert.ok(doc.includes(s), s);
   // The treasury agent was removed; its tracks must not be claimed.
   for (const s of ["04 Autonomous Business", "06 AI Security & Defense", "NEAR AI"]) assert.ok(!doc.includes(s), s);
-  // Production URL, video, X post and payout wallet are placeholders until they exist.
-  for (const s of ["Live app: `<add after deploy>`", "Demo video: `<add after recording>`", "X demo post: `<add after posting>`", "NEAR payout wallet: `<add before submitting>`"]) assert.ok(doc.includes(s), s);
+  // Each field is either a placeholder or a real value, never empty or an invented link.
+  for (const f of ["Live app", "Demo video", "X demo post", "NEAR payout wallet"]) assert.match(doc, new RegExp(`^- ${f}: \\S.+$`, "m"), f);
+  for (const m of doc.matchAll(/https?:\/\/\S+/g)) assert.ok(!/example\.(com|org)|your-|placeholder/i.test(m[0]), m[0]);
   for (const w of ["safe", "guaranteed", "insured"]) assert.ok(!new RegExp(`\\b${w}\\b`, "i").test(doc), w);
 });

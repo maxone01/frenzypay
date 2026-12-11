@@ -146,7 +146,7 @@ test("signNep413 refuses a signature from another account", async () => {
   conn.pick = "hot-wallet";
   await near.connectNear();
   hot.signMessage = async () => ({ accountId: "mallory.near", publicKey: "ed25519:X", signature: "x" });
-  await assert.rejects(near.signNep413({ message: "m", nonce: new Uint8Array(32), recipient: "r" }), /different account/);
+  await assert.rejects(near.signNep413({ message: "m", nonce: new Uint8Array(32), recipient: "r" }), /signed as mallory\.near, but alice\.near is connected/);
 });
 
 test("signing without a connected wallet fails before loading the connector", async () => {

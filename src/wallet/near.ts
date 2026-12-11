@@ -216,7 +216,9 @@ export async function signNep413(p: { message: string; nonce: Uint8Array; recipi
   // near-connect takes the 32 nonce bytes as a plain Uint8Array.
   const signed = await wallet.signMessage({ message: p.message, nonce: p.nonce, recipient: p.recipient, network: "mainnet", signerId: signer.accountId });
   if (!signed) throw new Error("The wallet did not return a signature.");
-  if (signed.accountId !== signer.accountId) throw new Error("The wallet signed with a different account than the one connected.");
+  // Some wallets omit accountId in the signature response; the server still checks the key belongs to the account.
+  const got = typeof signed.accountId === "string" ? signed.accountId.trim().toLowerCase() : "";
+  if (got && got !== signer.accountId.toLowerCase()) throw new Error(`The wallet signed as ${signed.accountId}, but ${signer.accountId} is connected. Disconnect and connect that account again.`);
   return { publicKey: signed.publicKey, signature: signed.signature };
 }
 

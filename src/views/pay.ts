@@ -82,6 +82,8 @@ function exchangeTip(a: Attempt): string {
 
 function countdown(deadline: string, now = Date.now()): string {
   const s = Math.max(0, Math.floor((new Date(deadline).getTime() - now) / 1000));
+  if (s >= 86400) return `${Math.floor(s / 86400)}d ${Math.floor((s % 86400) / 3600)}h`;
+  if (s >= 3600) return `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}m`;
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
@@ -214,7 +216,7 @@ ${a.depositAddress ? walletBlock(a) : ""}` : `<p class="error" role="alert">The 
 ${a.status === "INCOMPLETE_DEPOSIT" ? `<p class="error" role="alert">The deposit received is less than required. Send the remaining amount before the deadline, or it will be refunded.</p>` : ""}
 <div class="pay-field"><span class="eyebrow">Deposit address</span><code id="pay-address" class="copyable" role="button" tabindex="0" title="Click to copy" data-copy="${esc(a.depositAddress)}">${esc(a.depositAddress)}</code><button class="textbutton" type="button" data-copy="${esc(a.depositAddress)}">Copy address</button></div>
 ${a.depositMemo ? `<div class="pay-field"><span class="eyebrow">Memo (required)</span><code id="pay-memo" class="copyable" role="button" tabindex="0" title="Click to copy" data-copy="${esc(a.depositMemo)}">${esc(a.depositMemo)}</code><button class="textbutton" type="button" data-copy="${esc(a.depositMemo)}">Copy memo</button></div>` : ""}
-<p class="fine">Send exactly this amount from the selected chain. Unused amount is refunded to your refund address.</p>
+<p class="fine">Send exactly this amount from the selected chain. It includes a small price buffer (up to 1%); any unused part is refunded to your refund address.</p>
 ${exchangeTip(a)}
 ${done ? `<p class="muted" role="status">Status: ${esc(a.status.replaceAll("_", " ").toLowerCase())}</p>` : `<p class="muted" role="status">Expires in <strong id="pay-countdown">${esc(countdown(a.deadline))}</strong></p>`}
 <details><summary>I've sent it</summary><form id="tx-form" novalidate><label>Transaction hash<input id="tx-hash" autocomplete="off" spellcheck="false"></label><p class="error" id="tx-error" role="alert"></p><p class="fine" id="tx-ok" role="status"></p><button class="textbutton" type="submit">Submit transaction hash</button></form></details>

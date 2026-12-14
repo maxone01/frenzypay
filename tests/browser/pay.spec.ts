@@ -78,6 +78,7 @@ test("payer picks a token and gets exact instructions without signing in", async
   await expect(page.locator("#pay-memo")).toHaveText("memo-7");
   await expect(page.getByText("Send exactly this amount from the selected chain. It includes a small price buffer (up to 1%); any unused part is refunded to your refund address.")).toBeVisible();
   await expect(page.locator("#pay-countdown")).toContainText(/2[45]:\d\d/);
+  await expect(page.locator(".pay-qr-img svg")).toBeVisible();
   expect(seen.quote).toEqual({ originAsset: ARB, refundTo: REFUND });
   await page.getByRole("button", { name: "Copy address" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();

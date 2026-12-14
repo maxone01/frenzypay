@@ -1,6 +1,7 @@
 import { supportedChain } from "../../shared/address.ts";
 import type { PublicInvoice } from "../../shared/invoice.ts";
 import { escapeHTML as esc } from "../../shared/text.ts";
+import qrcode from "qrcode-generator";
 import { api } from "../api.ts";
 import { details } from "./invoice-detail.ts";
 import { txLinks } from "./invoices.ts";
@@ -78,6 +79,19 @@ export function reviewHtml(plan: PayPlan, a: { amountInFormatted: string; symbol
 
 function exchangeTip(a: Attempt): string {
   return `<p class="fine"><strong>Paying from an exchange?</strong> Exchanges deduct their withdrawal fee from what you send. Enter the withdrawal amount so that at least ${esc(a.amountInFormatted)} ${esc(a.symbol)} arrives, not that this amount leaves your balance. If less arrives, send the remaining amount before the timer ends.</p>`;
+}
+
+/** Inline SVG QR of the plain deposit address (what exchange and wallet scanners expect). */
+function qrSvg(text: string): string {
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(text);
+    qr.make();
+    const svg = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    return svg;
+  } catch {
+    return "";
+  }
 }
 
 function countdown(deadline: string, now = Date.now()): string {
@@ -214,6 +228,7 @@ ${a.amountInFormatted ? `<p class="invoice-total"><span>Send exactly</span><stro
 ${inv ? routeHtml([{ symbol: a.symbol, where: chainName(a.blockchain) }, { symbol: inv.symbol, where: "NEAR Intents" }]) : ""}
 ${a.depositAddress ? walletBlock(a) : ""}` : `<p class="error" role="alert">The amount for these instructions is unavailable right now. Do not send funds until it is shown. Reload to try again.</p>`}
 ${a.status === "INCOMPLETE_DEPOSIT" ? `<p class="error" role="alert">The deposit received is less than required. Send the remaining amount before the deadline, or it will be refunded.</p>` : ""}
+${a.depositAddress && qrSvg(a.depositAddress) ? `<figure class="pay-qr"><div class="pay-qr-img" role="img" aria-label="QR code of the deposit address">${qrSvg(a.depositAddress)}</div><figcaption class="fine">Scan to copy the deposit address. Check the amount${a.depositMemo ? " and memo" : ""} below.</figcaption></figure>` : ""}
 <div class="pay-field"><span class="eyebrow">Deposit address</span><code id="pay-address" class="copyable" role="button" tabindex="0" title="Click to copy" data-copy="${esc(a.depositAddress)}">${esc(a.depositAddress)}</code><button class="textbutton" type="button" data-copy="${esc(a.depositAddress)}">Copy address</button></div>
 ${a.depositMemo ? `<div class="pay-field"><span class="eyebrow">Memo (required)</span><code id="pay-memo" class="copyable" role="button" tabindex="0" title="Click to copy" data-copy="${esc(a.depositMemo)}">${esc(a.depositMemo)}</code><button class="textbutton" type="button" data-copy="${esc(a.depositMemo)}">Copy memo</button></div>` : ""}
 <p class="fine">Send exactly this amount from the selected chain. It includes a small price buffer (up to 1%); any unused part is refunded to your refund address.</p>

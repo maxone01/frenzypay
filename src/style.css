@@ -2054,3 +2054,8 @@ main > * {
 .copyable:focus-visible { outline: 2px solid #00C1DE; outline-offset: 2px; }
 .copyable.copied::after { content: " Copied"; color: #00A56B; font-size: .8em; font-weight: 600; }
 .copyable.copy-failed::after { content: " Select and copy manually"; color: #b42318; font-size: .8em; }
+
+.pay-qr { margin: 8px 0 12px; display: grid; justify-items: center; gap: 4px; }
+.pay-qr-img { background: #fff; padding: 10px; border: 1px solid var(--line, #dfe6ee); border-radius: 12px; width: 168px; height: 168px; box-sizing: border-box; }
+.pay-qr-img svg { display: block; width: 100%; height: 100%; }
+.pay-qr figcaption { margin: 0; text-align: center; }

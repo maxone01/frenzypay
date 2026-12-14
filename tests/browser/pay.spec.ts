@@ -151,6 +151,9 @@ test("polls every 10 s: pending → processing → paid with a NEAR explorer lin
   phase = 2;
   await page.clock.runFor(10_000);
   await expect(page.getByRole("heading", { name: "Paid, thank you" })).toBeVisible();
+  await page.evaluate(() => { (window as unknown as { __printed: number }).__printed = 0; window.print = () => { (window as unknown as { __printed: number }).__printed++; }; });
+  await page.getByRole("button", { name: "Download PDF" }).click();
+  expect(await page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(1);
   await expect(page.getByRole("link", { name: /^6xJZ3tYb/ })).toHaveAttribute("href", `https://nearblocks.io/txns/${NEAR_TX}`);
   const calls = seen.status;
   await page.clock.runFor(60_000);

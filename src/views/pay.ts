@@ -152,7 +152,7 @@ export function mountPay(el: HTMLElement, params: Record<string, string>): () =>
       el.innerHTML = `<div class="heading"><div><h1>Invoice unavailable</h1><p class="error" role="alert">${esc(error)}</p></div></div>`;
       return;
     }
-    const head = `<div class="heading"><div><p class="eyebrow">Invoice ${esc(inv.data.number)}</p><h1>Pay ${esc(inv.totalFormatted)} ${esc(inv.symbol)}</h1><p class="muted">Paid to ${esc(inv.payTo)} on NEAR Intents</p></div></div>`;
+    const head = `<div class="heading"><div><p class="eyebrow">Invoice ${esc(inv.data.number)}</p><h1>${inv.status === "paid" ? "Paid" : "Pay"} ${esc(inv.totalFormatted)} ${esc(inv.symbol)}</h1><p class="muted">Paid to ${esc(inv.payTo)} on NEAR Intents</p></div></div>`;
     const summary = `<section class="panel">${details(inv.data)}</section>`;
     const ownAlert = own ? `<p class="error" role="alert">${esc(own)}</p>` : "";
     let body = "";
@@ -170,7 +170,7 @@ export function mountPay(el: HTMLElement, params: Record<string, string>): () =>
 
   function paid(ownAlert: string): string {
     const hashes = attempts.find((a) => a.outcome === "paid")?.destinationTxHashes ?? [];
-    return `<section class="panel"><h2>Paid, thank you</h2>${ownAlert}<p class="muted">This invoice is paid in full. There is nothing more to send.</p>${hashes.length ? `<p class="fine">Settlement on NEAR: ${txLinks(hashes)}</p>` : ""}</section>`;
+    return `<section class="panel"><h2>Paid, thank you</h2>${ownAlert}<p class="muted">This invoice is paid in full. There is nothing more to send.</p><p><button class="textbutton" type="button" id="pay-pdf">Download PDF</button></p>${hashes.length ? `<p class="fine">Settlement on NEAR: ${txLinks(hashes)}</p>` : ""}</section>`;
   }
 
   function processing(a: Attempt): string {
@@ -241,6 +241,21 @@ ${done ? `<p class="muted" role="status">Status: ${esc(a.status.replaceAll("_", 
 
   function wire() {
     const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s);
+    q("#pay-pdf")?.addEventListener("click", () => {
+      if (!inv) return;
+      const app = document.getElementById("app");
+      const prev = document.title;
+      const date = new Date().toISOString().slice(0, 10);
+      if (app) app.dataset.printMeta = `Invoice ${inv.data.number} · Paid · ${date}`;
+      document.title = `FrenzyPay Invoice ${inv.data.number}`;
+      const done = (): void => {
+        document.title = prev;
+        if (app) delete app.dataset.printMeta;
+        window.removeEventListener("afterprint", done);
+      };
+      window.addEventListener("afterprint", done);
+      window.print();
+    });
     if (q("#pay-form")) {
       wireCombobox(el, tokenBox());
       const t = tokenOf(chosen);

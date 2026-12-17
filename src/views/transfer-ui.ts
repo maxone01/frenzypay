@@ -17,8 +17,10 @@ export function emptyBalanceHtml(title: string, extra = "", id = ""): string {
   return `<section class="panel empty-state"${id ? ` id="${id}"` : ""}><h2>${title}</h2><p class="muted">Your NEAR Intents balance is empty. Create an invoice and share its payment link: your customer pays from any chain and the funds land here.</p><div class="invoice-actions"><a class="primary" href="#/invoices/new">Create an invoice</a>${extra}</div></section>`;
 }
 
-/** m:ss until `deadline` (never negative). */
+/** Time left until `deadline`, never negative: "3d 0h", "5h 12m" or "m:ss" under an hour. */
 export function countdown(deadline: string, now = Date.now()): string {
   const s = Math.max(0, Math.floor((new Date(deadline).getTime() - now) / 1000));
+  if (s >= 86400) return `${Math.floor(s / 86400)}d ${Math.floor((s % 86400) / 3600)}h`;
+  if (s >= 3600) return `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}m`;
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
